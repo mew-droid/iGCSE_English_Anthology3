@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthology 3 Poetry Comparison: Revision</title>
+<style>
+:root{
+ --bg:#F4F2ED; --surface:#FFFFFF; --soft:#FAF8F4; --line:#E3DFD7; --line2:#D2CDC3;
+ --ink:#2D2B28; --muted:#6B675F; --faint:#9A958C;
+ --sage:#6E8B78; --sage-d:#4F6B59; --sage-soft:#E8EEE9;
+ --clay:#B07A63; --clay-soft:#F5EAE4;
+ --sand:#EFE9DE;
+ --r:10px; --fs:17px;
+}
+body.large{--fs:19.5px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Helvetica,Arial,sans-serif;font-size:var(--fs);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:normal;line-height:1.25;margin:0 0 .5em}
+h1{font-size:1.7em} h2{font-size:1.35em} h3{font-size:1.1em}
+p{margin:0 0 .8em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:rgba(244,242,237,.96);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
+.top-in{max-width:960px;margin:0 auto;padding:10px 20px 12px}
+.top-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-size:1.05em;margin-right:auto;background:none;border:0;padding:0}
+.tbtn{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.82em;color:var(--muted)}
+.tbtn:hover{border-color:var(--line2);color:var(--ink)}
+.tbtn.on{background:var(--sage-soft);border-color:var(--sage);color:var(--sage-d)}
+.pbar-wrap{margin-top:9px;display:flex;align-items:center;gap:12px}
+.pbar{flex:1;height:10px;background:var(--sand);border-radius:999px;overflow:hidden}
+.pbar>i{display:block;height:100%;width:0;background:var(--sage);border-radius:999px;transition:width .5s ease}
+.plabel{font-size:.8em;color:var(--muted);white-space:nowrap;min-width:150px;text-align:right}
+
+main{max-width:960px;margin:0 auto;padding:26px 20px 80px}
+.crumb{background:none;border:0;color:var(--muted);padding:0;margin-bottom:14px;font-size:.88em}
+.crumb:hover{color:var(--ink)}
+.lead{color:var(--muted);max-width:44em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-bottom:14px}
+.soft{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tile{display:block;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;transition:border-color .15s}
+.tile:hover{border-color:var(--line2)}
+.tile .t{font-family:Georgia,serif;font-size:1.08em;margin-bottom:2px}
+.tile .s{font-size:.85em;color:var(--muted);margin-bottom:10px}
+.mini{height:6px;background:var(--sand);border-radius:999px;overflow:hidden}
+.mini>i{display:block;height:100%;background:var(--sage)}
+.mini-l{font-size:.75em;color:var(--faint);margin-top:4px}
+.tick{color:var(--sage-d);font-size:.85em}
+.step-n{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--sand);text-align:center;font-size:.78em;line-height:24px;margin-right:8px;color:var(--muted)}
+
+.btn{background:var(--sage);color:#fff;border:0;border-radius:8px;padding:9px 18px}
+.btn:hover{background:var(--sage-d)}
+.btn2{background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:8px 16px}
+.btn2:hover{background:var(--soft)}
+.btn:disabled,.btn2:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.right{margin-left:auto}
+
+/* poem view */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}
+.tab{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.88em}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab.seen:not(.on){border-color:var(--sage);color:var(--sage-d)}
+.q{font-family:Georgia,serif;font-style:italic}
+.item{border-top:1px solid var(--line);padding:12px 0}
+.item:first-child{border-top:0;padding-top:0}
+.lab{font-size:.76em;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.tag{display:inline-block;font-size:.78em;background:var(--sand);border-radius:4px;padding:1px 7px;margin-right:6px;color:var(--muted)}
+.core{border-left:3px solid var(--sage);padding:2px 0 2px 14px;color:var(--muted);margin:6px 0 16px}
+
+/* quiz */
+.qwrap{max-width:720px}
+.qcount{font-size:.82em;color:var(--muted);margin-bottom:8px}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:11px 14px}
+.opt:hover:not(:disabled){border-color:var(--line2);background:var(--soft)}
+.opt.ok{border-color:var(--sage);background:var(--sage-soft)}
+.opt.no{border-color:var(--clay);background:var(--clay-soft)}
+.opt:disabled{cursor:default}
+.fb{border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.95em}
+.fb.ok{background:var(--sage-soft);color:var(--sage-d)}
+.fb.no{background:var(--clay-soft);color:#7d4d3a}
+.fb.info{background:var(--soft);border:1px solid var(--line);color:var(--muted)}
+input.tx{font:inherit;padding:9px 12px;border:1px solid var(--line2);border-radius:8px;width:100%;max-width:380px;background:#fff}
+textarea{font:inherit;padding:10px 12px;border:1px solid var(--line2);border-radius:8px;width:100%;min-height:90px;background:#fff;resize:vertical}
+input.tx.ok{border-color:var(--sage);background:var(--sage-soft)}
+input.tx.no{border-color:var(--clay)}
+.gapline{font-family:Georgia,serif;font-size:1.12em;line-height:2}
+.gapline input{font:inherit;font-size:.95em;width:150px;padding:2px 8px;border:0;border-bottom:2px solid var(--line2);background:transparent;border-radius:0}
+.gapline input.ok{border-color:var(--sage);color:var(--sage-d)}
+.gapline input.no{border-color:var(--clay)}
+select.gs{font:inherit;font-size:.92em;padding:2px 6px;border:1px solid var(--line2);border-radius:6px;background:#fff;margin:2px 0}
+select.gs.ok{border-color:var(--sage);background:var(--sage-soft)}
+select.gs.no{border-color:var(--clay);background:var(--clay-soft)}
+.para{line-height:2.05}
+
+/* flashcards */
+.fc{perspective:1200px;max-width:640px;margin:8px 0 16px;cursor:pointer}
+.fc-in{position:relative;min-height:230px;transition:transform .45s ease;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;justify-content:center}
+.fc-back{transform:rotateY(180deg);background:var(--soft)}
+.fc-face .big{font-family:Georgia,serif;font-size:1.22em}
+.fc-hint{font-size:.78em;color:var(--faint);margin-top:14px}
+
+/* matching */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;max-width:860px}
+.mcol{display:grid;gap:8px;align-content:start}
+.mi{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.93em;min-height:48px}
+.mi:hover:not(:disabled){border-color:var(--line2)}
+.mi.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.mi.ok{border-color:var(--sage);background:var(--sage-soft);color:var(--sage-d)}
+.mi.no{border-color:var(--clay);background:var(--clay-soft)}
+.mi:disabled{cursor:default}
+@media (max-width:620px){.mgrid{grid-template-columns:1fr 1fr;gap:8px}.mi{font-size:.84em;padding:8px}}
+
+/* essay */
+.hl-cmp{background:#E5ECF1;border-radius:3px}
+.hl-q{background:#F1EAD8;border-radius:3px}
+.hl-m{background:#E8EEE9;border-radius:3px}
+.model p{margin-bottom:1em}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.chk:first-child{border-top:0}
+.chk input{margin-top:6px;width:18px;height:18px;accent-color:var(--sage)}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.85em;color:var(--muted);margin-bottom:4px}
+.timer{font-variant-numeric:tabular-nums}
+.quiet{color:var(--muted);font-size:.9em}
+.end{text-align:center;padding:30px 20px}
+.dots{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--sand)}
+.dots i.d{background:var(--sage)}
+.dots i.c{background:var(--ink)}
+ul.plain{margin:0;padding-left:1.1em}
+ul.plain li{margin-bottom:.35em}
+.foot{font-size:.78em;color:var(--faint);margin-top:40px}
+@media print{.top{position:static}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+ <div class="top-row">
+  <button class="brand" id="home" title="Home">Anthology 3 · Poetry comparison</button>
+  <button class="tbtn" id="timer">Focus timer</button>
+  <button class="tbtn" id="large" title="Larger text">Larger text</button>
+ </div>
+ <div class="pbar-wrap"><div class="pbar" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100"><i id="pbar"></i></div><div class="plabel" id="plabel"></div></div>
+</div></header>
+<main id="main"></main>
+<script>
+const POEMS = [
+{
+ id:"if", title:"If–", poet:"Rudyard Kipling",
+ core:"Maturity means calm self-control and resilience; the reward of manhood is held back until the last line.",
+ context:[
+  "Written around 1895 and published in 1910. Kipling said it was inspired by Leander Starr Jameson, who led a failed raid in South Africa and kept his composure afterwards.",
+  "A father gives advice to his son. It reflects Victorian and Edwardian ideals of duty, stoicism and the ‘stiff upper lip’ at the height of the British Empire.",
+  "Read the values critically: this is one era’s idea of manhood, addressed only to a son, not a universal truth."
+ ],
+ form:"Four eight-line stanzas making one long conditional sentence, with regular ABAB rhyme and a steady iambic beat.",
+ themes:[
+  {t:"Resilience under pressure", q:"If you can keep your head when all about you / Are losing theirs", n:"Composure in a crisis is the first test of character."},
+  {t:"Balance and moderation", q:"If you can meet with Triumph and Disaster / And treat those two impostors just the same", n:"Neither success nor failure should change who you are."},
+  {t:"Becoming a man", q:"you’ll be a Man, my son!", n:"Adulthood is presented as something earned by passing every test."}
+ ],
+ lines:[
+  {q:"If you can keep your head when all about you", m:"The opening idiom makes calm self-control the foundation of everything that follows."},
+  {q:"And treat those two impostors just the same", m:"Success and failure are both tricksters; a mature person is not ruled by either."},
+  {q:"Except the Will which says to them: ‘Hold on!’", m:"Endurance by willpower alone. The capital W turns Will into a separate force inside the person."},
+  {q:"Yours is the Earth and everything that’s in it", m:"The reward, held back to the final lines, is the whole world; yet being ‘a Man’ is valued even more."}
+ ],
+ pairs:[
+  {w:"pbb", focus:"Thoughts about life and the future", sim:"Both speakers look ahead at the pressures a young life will face.", diff:"Kipling is confident a person can master life through self-discipline; MacNeice fears the world will master the person."},
+  {w:"dngg", focus:"Fathers, sons and advice", sim:"Both are addressed to a family member and use commands or conditions to urge a way of behaving.", diff:"Kipling (father to son) values restraint and calm; Thomas (son to father) demands rage and passion."},
+  {w:"p39", focus:"A father shaping a child", sim:"Both show a father passing values on to the next generation.", diff:"Kipling instructs directly with conditions; Walker’s father teaches by example, and she becomes freer than he was."}
+ ],
+ lang:[
+  {q:"If you can…", tech:"Anaphora (repeated opening)", eff:"Stacks up condition after condition, so manhood feels demanding and hard-won."},
+  {q:"Triumph and Disaster … impostors", tech:"Personification and capital letters", eff:"Turns success and failure into tricksters, encouraging the son to stay detached from both."},
+  {q:"the unforgiving minute", tech:"Personification", eff:"Time becomes a strict judge; every second must be used well."},
+  {q:"stoop and build ’em up with worn-out tools", tech:"Metaphor", eff:"Rebuilding a life after failure with whatever strength is left; humility and persistence."}
+ ],
+ struct:[
+  {f:"One sentence across 32 lines", eff:"The main clause is withheld until the final line, so the reader, like the son, must pass every test before the reward."},
+  {f:"Regular stanzas, rhyme and metre", eff:"The controlled form models the self-control the poem recommends."},
+  {f:"Balanced opposites within lines (crowds / Kings, foes / friends)", eff:"The structure of each line enacts the balance and moderation he demands."},
+  {f:"Final exclamation mark", eff:"The only open burst of emotion: the father’s pride breaks through the restraint."}
+ ]
+},
+{
+ id:"pbb", title:"Prayer Before Birth", poet:"Louis MacNeice",
+ core:"An unborn child prays to be protected from a world that may corrupt, control and dehumanise it.",
+ context:[
+  "Written in 1943 and published in 1944, during the Second World War. MacNeice was born in Belfast in 1907.",
+  "The fears reflect dictatorship, propaganda, mass killing and mechanised warfare, where individuals were turned into obedient parts of a war machine.",
+  "It borrows the shape and language of a prayer, but it is unclear whether the listener is God or humanity itself."
+ ],
+ form:"Eight stanzas of irregular length, each opening with the refrain ‘I am not yet born’. The stanzas grow longer as the fears grow, then the poem ends on a single short line.",
+ themes:[
+  {t:"Innocence threatened by a cruel world", q:"with strong drugs dope me, with wise lies lure me", n:"Society corrupts the innocent through drugs, lies and violence."},
+  {t:"Dehumanisation and loss of individuality", q:"would make me a cog in a machine, a thing with / one face", n:"The fear of becoming a replaceable part of a system."},
+  {t:"Fear of the future and moral corruption", q:"forgive me / For the sins that in me the world shall commit", n:"The child fears being made guilty for crimes the world will force on it."}
+ ],
+ lines:[
+  {q:"I am not yet born; O hear me.", m:"The refrain makes the child’s helplessness immediate and gives the poem the sound of a prayer."},
+  {q:"Let not the bloodsucking bat or the rat or the stoat or the / club-footed ghoul come near me.", m:"The poem starts with primal, childish fears before moving to the far worse evils of human society."},
+  {q:"trees to talk / to me, sky to sing to me", m:"Nature is the one source of comfort and hope in the poem."},
+  {q:"Otherwise kill me.", m:"A shocking final ultimatum: losing your humanity would be worse than never living at all."}
+ ],
+ pairs:[
+  {w:"if", focus:"Thoughts about life and the future", sim:"Both are addressed to a vulnerable young figure and look ahead to life’s dangers.", diff:"Kipling trusts that disciplined individuals can master life; MacNeice fears the forces of society will overpower them."},
+  {w:"tyger", focus:"Evil and creation", sim:"Both confront the existence of evil and use questions or pleas aimed at a higher power.", diff:"Blake asks where evil comes from; MacNeice begs for protection from what evil will do."},
+  {w:"hs", focus:"Vulnerable children", sim:"Both present a child exposed to a hostile world.", diff:"Scannell’s child is hurt by a small, everyday betrayal; MacNeice’s unborn child fears global cruelty."}
+ ],
+ lang:[
+  {q:"wise lies lure me", tech:"Oxymoron and alliteration", eff:"Propaganda is made to sound attractive and persuasive, which is what makes it dangerous."},
+  {q:"on black racks rack me, in blood-baths roll me", tech:"Harsh consonance and repetition", eff:"The hard ‘ck’ sounds make the violence feel physical and relentless."},
+  {q:"grass to grow for me, trees to talk / to me, sky to sing to me", tech:"Gentle alliteration and personification of nature", eff:"Nature is pictured as a carer, a soft contrast to the harsh human world."},
+  {q:"would freeze my / humanity", tech:"Metaphor", eff:"Compassion and feeling could be killed off by society; the line break isolates ‘humanity’."}
+ ],
+ struct:[
+  {f:"Refrain plus imperative verbs (hear, console, provide, forgive, rehearse, fill)", eff:"Each stanza begins like a prayer, then makes an urgent demand."},
+  {f:"Stanzas get longer as the poem goes on", eff:"The lines spill across the page, so the reader feels the list of threats and the anxiety building."},
+  {f:"Ends with a one-line stanza", eff:"After long, breathless lists, the short ultimatum lands with shocking force."},
+  {f:"Long lists with little punctuation", eff:"Creates a breathless, overwhelmed pace."}
+ ]
+},
+{
+ id:"blessing", title:"Blessing", poet:"Imtiaz Dharker",
+ core:"In a poor community where water is scarce, a burst pipe becomes a miracle and a moment of shared joy.",
+ context:[
+  "Dharker was born in Pakistan, grew up in Glasgow and has lived in Mumbai. ‘Blessing’ was published in 1997 in Postcards from God.",
+  "It is set in a slum in India (the place is not named) where a municipal water pipe bursts and the whole community rushes to collect the water.",
+  "It explores poverty, inequality and faith: something many readers take for granted is treated as sacred."
+ ],
+ form:"Free verse in four stanzas of uneven length (23 lines).",
+ themes:[
+  {t:"Water as precious and life-giving", q:"There never is enough water.", n:"Scarcity makes every drop valuable."},
+  {t:"Poverty and inequality", q:"The municipal pipe bursts", n:"The water is an accident, not a right; the community depends on luck."},
+  {t:"Joy, community and faith", q:"the voice of a kindly god", n:"Water is treated as a gift from a god, and the people gather like worshippers."}
+ ],
+ lines:[
+  {q:"The skin cracks like a pod. / There never is enough water.", m:"Two blunt sentences establish physical suffering and constant lack."},
+  {q:"the voice of a kindly god.", m:"Even the sound of one drip feels sacred to people who have so little."},
+  {q:"Sometimes, the sudden rush / of fortune.", m:"The turn: water becomes wealth and luck."},
+  {q:"as the blessing sings / over their small bones.", m:"The ending is joyful, but ‘small bones’ reminds us how thin and fragile the children are."}
+ ],
+ pairs:[
+  {w:"wp", focus:"Suffering and the story of an event", sim:"Both describe suffering in poorer parts of the world, seen from an outside viewpoint.", diff:"Dharker shows a moment of shared joy; Duffy exposes the indifference of comfortable readers."},
+  {w:"tyger", focus:"Awe and the sacred", sim:"Both use religious language and treat something in nature with awe.", diff:"Dharker’s water is a ‘kindly’ blessing; Blake’s tiger is terrifying."},
+  {w:"sfmt", focus:"Something precious lost and regained", sim:"Both show something life-giving (water, a mother tongue) returning suddenly.", diff:"Dharker writes about a whole community; Bhatt about one person’s identity."}
+ ],
+ lang:[
+  {q:"silver crashes to the ground", tech:"Metaphor and forceful verb", eff:"Water is as precious as a metal, and it arrives with violent force."},
+  {q:"a congregation", tech:"Religious lexis (semantic field of religion)", eff:"The crowd is like a group of worshippers; water is holy."},
+  {q:"a roar of tongues", tech:"Aural imagery", eff:"Captures the noise and excitement of the crowd."},
+  {q:"liquid sun", tech:"Metaphor", eff:"Water catching the light turns the children into something bright and joyful."}
+ ],
+ struct:[
+  {f:"Opening: two short sentences", eff:"Blunt, stark lines establish deprivation before the change."},
+  {f:"Turn at ‘Sometimes’", eff:"A volta-like shift from stillness to sudden, rushing movement."},
+  {f:"Long list with enjambment (‘pots, / brass, copper, aluminium, / plastic buckets’)", eff:"The lines run on like the gushing water and the crowd’s scramble."},
+  {f:"Ends on ‘small bones’", eff:"The joy is undercut: the final image returns us to poverty and fragility."}
+ ]
+},
+{
+ id:"sfmt", title:"Search For My Tongue", poet:"Sujata Bhatt",
+ core:"The speaker fears her mother tongue will die while she lives in a second language, but it grows back and blossoms.",
+ context:[
+  "Bhatt was born in Ahmedabad, India, in 1956. Gujarati is her mother tongue. She moved to the USA as a child and later lived in Germany.",
+  "Published in 1988 in her collection Brunizem.",
+  "Language is tied to identity, family and culture, not only communication. Living in a ‘foreign tongue’ creates fear of losing who you are."
+ ],
+ form:"Free verse in three sections: English, then Gujarati (in Gujarati script with a phonetic version), then English.",
+ themes:[
+  {t:"Identity and language", q:"if you had two tongues in your mouth", n:"Language and self are the same thing for the speaker."},
+  {t:"Fear of loss", q:"your mother tongue would rot, / rot and die in your mouth", n:"Losing a language is pictured as decay and death."},
+  {t:"Resilience of heritage", q:"it blossoms out of my mouth", n:"The mother tongue cannot be destroyed; it returns."}
+ ],
+ lines:[
+  {q:"I ask you, what would you do / if you had two tongues in your mouth", m:"Direct address pulls the reader into her dilemma."},
+  {q:"and lost the first one, the mother tongue", m:"The loss of language is presented as losing part of the body and family."},
+  {q:"your mother tongue would rot, / rot and die in your mouth / until you had to spit it out", m:"Disgust and decay express the fear of forced assimilation."},
+  {q:"it blossoms out of my mouth.", m:"The final image of flowering celebrates recovery and survival."}
+ ],
+ pairs:[
+  {w:"hc", focus:"Concerns about language and identity", sim:"Both defend a language or identity that others treat as lesser.", diff:"Bhatt explores an inner struggle and fear; Agard confronts a prejudiced listener directly and satirically."},
+  {w:"p39", focus:"Identity and memory", sim:"Both speakers find their identity in what they inherited.", diff:"Bhatt’s inheritance is a language; Walker’s is her father’s habits and values."},
+  {w:"piano", focus:"Loss and the past returning", sim:"In both, the past returns without the speaker choosing it.", diff:"Bhatt’s mother tongue returns as hope; Lawrence’s memories return as painful grief."}
+ ],
+ lang:[
+  {q:"tongue", tech:"Double meaning (pun) and extended metaphor", eff:"The tongue is both the body part and the language, so losing it feels physical."},
+  {q:"rot, / rot and die", tech:"Repetition and imagery of decay", eff:"Intensifies the horror of losing her language."},
+  {q:"grows longer, grows moist, grows strong veins", tech:"Repetition of ‘grows’ and plant imagery", eff:"The regrowth is unstoppable and natural."},
+  {q:"it ties the other tongue in knots", tech:"Personification", eff:"The mother tongue overpowers the second language, reversing the fear."}
+ ],
+ struct:[
+  {f:"Gujarati section in the middle", eff:"The reader experiences not understanding a language; the mother tongue literally grows back on the page."},
+  {f:"Shift from decay to growth", eff:"The imagery turns from death to flowering, giving a hopeful direction."},
+  {f:"Circular ending: ‘Everytime I think I’ve forgotten’", eff:"The ending overturns the opening fear; the language always comes back."}
+ ]
+},
+{
+ id:"hp2", title:"Half-past Two", poet:"U A Fanthorpe",
+ core:"A young boy kept in by his teacher cannot tell the time, so he escapes into a timeless world of his senses.",
+ context:[
+  "Published in 1992 in Neck-Verse. Fanthorpe was an English teacher for many years before becoming a hospital receptionist.",
+  "Told from the child’s point of view (in the third person). He did ‘Something Very Wrong’ and is told to wait until half-past two, but no one has taught him to read the clock.",
+  "It questions adult authority and shows how differently children experience time."
+ ],
+ form:"Free verse in eleven three-line stanzas (tercets), with brackets for adult asides.",
+ themes:[
+  {t:"Childhood perception of time", q:"Gettinguptime, timeyouwereofftime", n:"The child knows time only through the events that fill his day."},
+  {t:"Adult power and injustice", q:"She hadn’t taught him Time.", n:"The punishment is unfair: the teacher forgot to give him the skill he needs."},
+  {t:"Escape and imaginative freedom", q:"He escaped into the clockless land for ever", n:"Being outside clock-time becomes a kind of freedom."}
+ ],
+ lines:[
+  {q:"Once upon a schooltime / He did Something Very Wrong", m:"Fairy-tale opening and capitals mimic how a child hears an adult’s exaggerated anger."},
+  {q:"(Being cross, she’d forgotten / She hadn’t taught him Time.", m:"The brackets reveal the teacher’s own failure; the punishment is unjust."},
+  {q:"Into the silent noise his hangnail made", m:"Alone and still, the child notices tiny sensations; time seems to stop."},
+  {q:"Where time hides tick-less waiting to be born.", m:"The ending keeps a timeless, magical space the adult world cannot reach."}
+ ],
+ pairs:[
+  {w:"hs", focus:"Being alone; childhood experience", sim:"Both show a child alone and let down by others.", diff:"Fanthorpe’s child finds freedom in timelessness; Scannell’s child is left in isolation and dark."},
+  {w:"s116", focus:"The passing of time", sim:"Both explore time as a force that controls people.", diff:"Shakespeare argues love can defeat time; Fanthorpe shows a child who has not yet entered adult clock-time."},
+  {w:"piano", focus:"Memories of childhood", sim:"Both return to a child’s viewpoint.", diff:"Fanthorpe’s child escapes time; Lawrence mourns that childhood cannot be recovered."}
+ ],
+ lang:[
+  {q:"Gettinguptime, timeyouwereofftime", tech:"Compound neologisms (invented words)", eff:"Shows how a child understands time through events, not numbers."},
+  {q:"the clockface, the little eyes / And two long legs for walking", tech:"Personification", eff:"The clock becomes a strange creature the child can see but cannot ‘click’ with."},
+  {q:"silent noise", tech:"Oxymoron", eff:"Captures heightened awareness when time seems to stand still."},
+  {q:"Something Very Wrong", tech:"Capitalisation", eff:"Mimics the teacher’s exaggerated tone and the child’s fear."}
+ ],
+ struct:[
+  {f:"Fairy-tale opening ‘Once upon a schooltime’", eff:"Sets a child-centred, story-like perspective."},
+  {f:"Regular tercets in free verse", eff:"Steady stanzas suggest school order; the loose lines suggest the child’s drifting thoughts."},
+  {f:"Brackets for adult asides", eff:"Show the gap between adult explanation and the child’s experience."},
+  {f:"Ending in the ‘clockless land for ever’", eff:"The poem refuses to end in adult time, preserving the child’s freedom."}
+ ]
+},
+{
+ id:"piano", title:"Piano", poet:"D H Lawrence",
+ core:"A woman singing draws an adult man back into memories of his mother, and he is overwhelmed by grief for lost childhood.",
+ context:[
+  "Published in 1918. Lawrence was close to his mother, Lydia, who died in 1910.",
+  "The speaker hears a woman singing in the present, which takes him back to Sunday evenings at home, sitting under the piano while his mother played hymns.",
+  "It explores nostalgia and the tension between adult self-control and childhood emotion."
+ ],
+ form:"Three quatrains, each made of two rhyming couplets (AABB), with long, flowing lines.",
+ themes:[
+  {t:"Nostalgia and memory", q:"Taking me back down the vista of years", n:"Memory is a long view backwards through time."},
+  {t:"Love for a parent", q:"a mother who smiles as she sings", n:"The mother is remembered as warm, safe and loving."},
+  {t:"Adulthood versus childhood", q:"my manhood is cast / Down in the flood of remembrance", n:"The adult’s self-control is swept away by emotion."}
+ ],
+ lines:[
+  {q:"Softly, in the dusk, a woman is singing to me", m:"Gentle, sibilant opening; ‘dusk’ suggests the fading of time and the move into memory."},
+  {q:"pressing the small, poised feet of a mother who smiles as she sings", m:"The child’s-eye view of the mother creates intimacy and security."},
+  {q:"In spite of myself, the insidious mastery of song / Betrays me back", m:"He does not want to remember; the music overpowers him."},
+  {q:"I weep like a child for the past.", m:"The final simile shows the adult collapsing into childlike grief."}
+ ],
+ pairs:[
+  {w:"p39", focus:"Memories of a parent", sim:"Both remember a parent through everyday domestic details.", diff:"Lawrence is overwhelmed by loss; Walker finds continuity and pride."},
+  {w:"hs", focus:"Childhood, vulnerability and loss", sim:"Both use vivid sensory detail to recreate childhood.", diff:"Lawrence’s space under the piano is a refuge; Scannell’s hiding place becomes cold and lonely."},
+  {w:"remember", focus:"Remembering", sim:"Both explore what memory does to the living.", diff:"Lawrence cannot stop remembering; Rossetti gives her loved one permission to forget."}
+ ],
+ lang:[
+  {q:"the boom of the tingling strings", tech:"Onomatopoeia and sound imagery", eff:"Recreates the music as the child felt it from underneath the piano."},
+  {q:"the insidious mastery of song", tech:"Personification", eff:"Music becomes a sly, controlling force acting against his will."},
+  {q:"the flood of remembrance", tech:"Metaphor", eff:"Memory is overwhelming and uncontrollable, like water bursting in."},
+  {q:"Betrays me back", tech:"Verb choice", eff:"Remembering feels like a betrayal of his adult self."}
+ ],
+ struct:[
+  {f:"Three quatrains in rhyming couplets", eff:"The musical regularity echoes the piano and the hymns."},
+  {f:"Movement from present to past across the stanzas", eff:"Each stanza pulls him further from the present singer into childhood."},
+  {f:"Final line returns to tears", eff:"The poem ends with the adult defeated by memory; he is both man and child at once."}
+ ]
+},
+{
+ id:"hs", title:"Hide and Seek", poet:"Vernon Scannell",
+ core:"A child’s excitement in a game of hide and seek turns into the shock of realising the others have left.",
+ context:[
+  "Published in the 1960s. Scannell served as a soldier in the Second World War and often wrote about childhood, violence and vulnerability.",
+  "A familiar childhood game becomes a story about exclusion, betrayal and the first experience of loneliness.",
+  "Some readers see it as a metaphor for growing up and discovering that the world can be cruel."
+ ],
+ form:"One continuous stanza of 27 lines, in the present tense and second person (‘you’).",
+ themes:[
+  {t:"Childhood vulnerability", q:"They’ll never find you in this salty dark", n:"The child’s confidence makes the later betrayal more painful."},
+  {t:"Isolation and betrayal", q:"But where are they who sought you?", n:"The game ends in abandonment, not victory."},
+  {t:"Appearance versus reality", q:"It seems a long time since they went away.", n:"What the child believes and what is happening drift apart."}
+ ],
+ lines:[
+  {q:"Call out. Call loud: ‘I’m ready! Come and find me!’", m:"Short imperatives and exclamations capture a child’s excitement."},
+  {q:"Don’t breathe. Don’t move. Stay dumb. Hide in your blindness.", m:"A run of short commands builds tension; ‘blindness’ hints he cannot see what is happening."},
+  {q:"The darkening garden watches. Nothing stirs.", m:"Personification makes the setting ominous; silence replaces the game."},
+  {q:"Yes, here you are. But where are they who sought you?", m:"The final question exposes abandonment and leaves the reader unsettled."}
+ ],
+ pairs:[
+  {w:"hp2", focus:"Being alone; childhood", sim:"Both show a child alone and let down by others.", diff:"Fanthorpe’s child discovers freedom; Scannell’s discovers isolation."},
+  {w:"piano", focus:"Childhood, vulnerability and loss", sim:"Both are full of sensory detail from childhood.", diff:"Lawrence’s memory is warm but painful to lose; Scannell’s game becomes threatening."},
+  {w:"pbb", focus:"Vulnerable children", sim:"Both speakers are exposed to a hostile world.", diff:"MacNeice’s fears are global; Scannell’s betrayal is small but personal."}
+ ],
+ lang:[
+  {q:"The sacks in the toolshed smell like the seaside.", tech:"Simile and sensory (smell) imagery", eff:"A happy, childish association; the hiding place feels exciting at first."},
+  {q:"the cold bites through your coat", tech:"Personification", eff:"The setting turns hostile as time passes."},
+  {q:"The bushes hold their breath", tech:"Personification", eff:"Nature mirrors the child’s suspense, then becomes eerie."},
+  {q:"The dark damp smell of sand moves in your throat.", tech:"Alliteration and sensory imagery", eff:"Discomfort grows; the excitement is fading."}
+ ],
+ struct:[
+  {f:"Second-person ‘you’ and present tense", eff:"Places the reader inside the child’s hopes and then the shock."},
+  {f:"One unbroken stanza", eff:"There is no break or pause, which delays the discovery that the others have gone."},
+  {f:"Turn at ‘It’s time to let them know that you’re the winner’", eff:"Expected triumph becomes devastating silence."},
+  {f:"Ends on an unanswered question", eff:"No resolution: the reader is left in the child’s confusion and loneliness."}
+ ]
+},
+{
+ id:"s116", title:"Sonnet 116", poet:"William Shakespeare",
+ core:"True love never changes; it survives time, ageing and difficulty.",
+ context:[
+  "Published in 1609, probably written in the 1590s. Sonnets were the fashionable form for love poetry.",
+  "Instead of praising a lover’s beauty, the speaker defines what true love is, almost like a legal argument.",
+  "Marriage language (‘impediments’) echoes the Christian wedding service."
+ ],
+ form:"A Shakespearean sonnet: 14 lines, three quatrains and a rhyming couplet, in iambic pentameter (ABAB CDCD EFEF GG).",
+ themes:[
+  {t:"Constancy of true love", q:"Love is not love / Which alters when it alteration finds", n:"Real love does not change when circumstances change."},
+  {t:"Love versus time", q:"Love’s not Time’s fool", n:"Time cannot make a fool of true love."},
+  {t:"Certainty and commitment", q:"If this be error and upon me proved, / I never writ, nor no man ever loved.", n:"He stakes everything on his definition."}
+ ],
+ lines:[
+  {q:"Let me not to the marriage of true minds / Admit impediments.", m:"Opens with wedding language: nothing should stand in the way of true love."},
+  {q:"O no! it is an ever-fixed mark / That looks on tempests and is never shaken", m:"The turn to a positive definition: love is like a lighthouse or landmark that storms cannot move."},
+  {q:"Love’s not Time’s fool, though rosy lips and cheeks / Within his bending sickle’s compass come", m:"Youth and beauty fade, but love does not."},
+  {q:"If this be error and upon me proved, / I never writ, nor no man ever loved.", m:"A bold logical challenge: if he is wrong, love and his writing do not exist."}
+ ],
+ pairs:[
+  {w:"lbdsm", focus:"Love, control and time", sim:"Both explore the power of love.", diff:"Shakespeare defines steadfast, stable love; Keats shows love as enchanting and destructive."},
+  {w:"mld", focus:"Thoughts about relationships", sim:"Both present a male speaker’s view of what love should be.", diff:"Shakespeare’s love is generous and constant; the Duke’s ‘love’ is possessive and controlling."},
+  {w:"remember", focus:"Love beyond time", sim:"Both are sonnets about love facing time and death.", diff:"Shakespeare insists love never alters; Rossetti accepts that being forgotten is a loving outcome."},
+  {w:"hp2", focus:"The passing of time", sim:"Both treat time as a force that controls people.", diff:"Shakespeare claims love beats time; Fanthorpe’s child has not yet been caught by it."}
+ ],
+ lang:[
+  {q:"an ever-fixed mark", tech:"Metaphor (navigation)", eff:"Love is a fixed point that guides people, never moving."},
+  {q:"the star to every wand’ring bark", tech:"Extended navigation metaphor", eff:"Love guides lost ships (people) like the North Star."},
+  {q:"his bending sickle", tech:"Personification of Time as the Grim Reaper", eff:"Time harvests youth and life, but not love."},
+  {q:"Love is not love / Which alters when it alteration finds", tech:"Polyptoton (repeating word forms)", eff:"The repetition sounds like a precise definition."}
+ ],
+ struct:[
+  {f:"Shakespearean sonnet: three quatrains build the argument, the couplet concludes", eff:"The tight form suits a confident, reasoned definition."},
+  {f:"Volta at ‘O no!’", eff:"A forceful correction shifts from what love is not to what love is."},
+  {f:"Conditional final couplet", eff:"A bold wager that makes the argument seem impossible to disprove."},
+  {f:"Regular iambic pentameter", eff:"The steady beat mirrors love’s constancy."}
+ ]
+},
+{
+ id:"lbdsm", title:"La Belle Dame sans Merci", poet:"John Keats",
+ core:"A knight, enchanted by a mysterious beautiful woman, is left alone, pale and wasting away.",
+ context:[
+  "Written in 1819 by the Romantic poet Keats. The title means ‘The Beautiful Lady Without Mercy’.",
+  "Draws on medieval ballads, chivalry and folklore. The lady is a ‘faery’s child’, part femme fatale, part mystery.",
+  "Keats had recently nursed his brother Tom, who died of tuberculosis, and was in love with Fanny Brawne. Desire, illness and loss run through the poem."
+ ],
+ form:"A ballad: twelve quatrains, the fourth line of each shorter. A frame narrative: an unnamed speaker questions the knight, who then tells his story.",
+ themes:[
+  {t:"Seduction and danger", q:"She found me roots of relish sweet, / And honey wild, and manna-dew", n:"Her gifts are tempting and seductive."},
+  {t:"Isolation and suffering", q:"Alone and palely loitering", n:"The knight is left desolate and ill."},
+  {t:"Illusion versus reality", q:"And there she lullèd me asleep", n:"The love affair melts into a dream; we cannot be sure what was real or what she meant."}
+ ],
+ lines:[
+  {q:"O what can ail thee, knight-at-arms, / Alone and palely loitering?", m:"The frame opens with a question; the knight is weak and lost, not heroic."},
+  {q:"The sedge has withered from the lake, / And no birds sing.", m:"The dead setting mirrors the knight’s emptiness."},
+  {q:"Her hair was long, her foot was light, / And her eyes were wild.", m:"Idealised beauty with a warning: the short final line isolates ‘wild’, hinting she is untamed and dangerous."},
+  {q:"‘La Belle Dame sans Merci / Thee hath in thrall!’", m:"The dream warning: he has been enslaved by her."}
+ ],
+ pairs:[
+  {w:"s116", focus:"Love, control and time", sim:"Both are traditional love poems.", diff:"Shakespeare idealises constant love; Keats shows love as a trap that leaves the lover ruined."},
+  {w:"mld", focus:"Power in relationships", sim:"In both, a woman is seen only through a male speaker.", diff:"The Duke controls his wife; the knight is controlled by the lady."},
+  {w:"tyger", focus:"The effect of the lady / the tiger", sim:"Both present a beautiful but terrifying power.", diff:"Blake questions the creator; Keats shows the victim."}
+ ],
+ lang:[
+  {q:"a fading rose / Fast withereth too", tech:"Flower symbolism", eff:"His health and love are dying."},
+  {q:"honey wild, and manna-dew", tech:"Sensuous and biblical imagery (manna is food from heaven)", eff:"Temptation feels heavenly and irresistible."},
+  {q:"death-pale were they all", tech:"Repetition of ‘pale’ and death imagery", eff:"The knight joins a line of victims."},
+  {q:"wild wild eyes", tech:"Repetition", eff:"Her wildness is emphasised; she cannot be tamed or understood."}
+ ],
+ struct:[
+  {f:"Ballad quatrains with a short fourth line", eff:"Song-like but unsettling; each stanza ends abruptly, as if cut off."},
+  {f:"Frame narrative (questioner, then the knight)", eff:"We only hear the knight’s version, so the lady’s motives stay uncertain."},
+  {f:"Cyclical ending repeats the opening", eff:"The knight is trapped; nothing has changed and ‘no birds sing’."}
+ ]
+},
+{
+ id:"p39", title:"Poem at Thirty-Nine", poet:"Alice Walker",
+ core:"An adult daughter misses her father and recognises how his teaching and habits live on in the woman she has become.",
+ context:[
+  "Walker, born in 1944 in Georgia, USA, is the author of The Color Purple. Her father was a poor sharecropper, often worn out by hard work.",
+  "Autobiographical: written as she reached thirty-nine, reflecting on her father after his death.",
+  "Shows how a parent’s practical lessons (money, honesty, cooking) become an inheritance and a route to independence."
+ ],
+ form:"Free verse in six stanzas, with short lines and some single-word lines.",
+ themes:[
+  {t:"Grief and loss of a parent", q:"How I miss my father.", n:"The plain statement of grief opens the poem."},
+  {t:"Inheritance and identity", q:"Now I look and cook just like him", n:"Her father lives on in her habits and appearance."},
+  {t:"Independence and freedom", q:"seasoning none of my life / the same way twice", n:"She has used his example to live more freely than he could."}
+ ],
+ lines:[
+  {q:"How I miss my father. / I wish he had not been / so tired / when I was / born.", m:"Short lines and the isolated ‘born.’ show regret for the hardship he faced."},
+  {q:"He taught me how.", m:"A plain, short sentence honours practical teaching as an act of love."},
+  {q:"He cooked like a person / dancing", m:"Joy and creativity in everyday life; the line break makes ‘dancing’ stand alone."},
+  {q:"He would have grown / to admire / the woman I’ve become", m:"The poem ends with quiet confidence and continuity."}
+ ],
+ pairs:[
+  {w:"piano", focus:"Memories of a parent", sim:"Both remember a parent through domestic detail.", diff:"Walker finds continuity and pride; Lawrence is overwhelmed by loss."},
+  {w:"dngg", focus:"Feelings about fathers", sim:"Both are about a daughter or son’s love for a father facing or after death.", diff:"Walker is reflective and grateful; Thomas is desperate and angry."},
+  {w:"if", focus:"A father shaping a child", sim:"Both show a father passing on lessons.", diff:"Kipling gives instructions; Walker learns by watching her father."}
+ ],
+ lang:[
+  {q:"He cooked like a person / dancing / in a yoga meditation", tech:"Simile", eff:"Cooking becomes an expression of joy, freedom and calm."},
+  {q:"seasoning none of my life / the same way twice", tech:"Extended cooking metaphor", eff:"Living creatively and independently, as he cooked."},
+  {q:"my brain light", tech:"Metaphor", eff:"Ease, happiness and freedom from worry."},
+  {q:"telling the truth / did not always mean / a beating", tech:"Honest, plain language", eff:"Shows a hard upbringing without self-pity."}
+ ],
+ struct:[
+  {f:"Free verse with short, uneven lines", eff:"Feels like memories surfacing naturally in conversation."},
+  {f:"Repeated opening line, then with an exclamation (‘How I miss my father!’)", eff:"Grief deepens, then turns to affectionate celebration."},
+  {f:"Movement from past (what he taught) to present (who she is)", eff:"Grief is balanced by continuity and pride."}
+ ]
+},
+{
+ id:"wp", title:"War Photographer", poet:"Carol Ann Duffy",
+ core:"A war photographer develops his photos at home in England, haunted by suffering that his readers will barely notice.",
+ context:[
+  "Published in 1985 (Standing Female Nude). Duffy was later Poet Laureate (2009–2019). She knew war photographers such as Don McCullin.",
+  "‘Running children in a nightmare heat’ recalls the famous 1972 Vietnam War photograph of children fleeing a napalm attack.",
+  "Explores the ethics of witnessing suffering and the indifference of comfortable readers."
+ ],
+ form:"Four six-line stanzas with a regular rhyme scheme (ABBCDD) and steady rhythm.",
+ themes:[
+  {t:"Suffering in war", q:"spools of suffering set out in ordered rows", n:"The photos hold real human pain."},
+  {t:"Moral responsibility", q:"he sought approval / without words to do what someone must", n:"He must record suffering, even when it feels intrusive."},
+  {t:"Distance and indifference", q:"he earns his living and they do not care", n:"Readers in England look briefly and move on."}
+ ],
+ lines:[
+  {q:"In his darkroom he is finally alone / with spools of suffering set out in ordered rows.", m:"He finally has quiet to face what he has seen; ‘ordered rows’ suggests graves."},
+  {q:"Belfast. Beirut. Phnom Penh. All flesh is grass.", m:"A list of war zones and a Bible quote: all life is short and fragile."},
+  {q:"a half-formed ghost", m:"A dead man’s face appears in the developing tray, haunting him."},
+  {q:"The reader’s eyeballs prick / with tears between the bath and pre-lunch beers.", m:"Sympathy is brief and comfortable; it fits between leisure activities."}
+ ],
+ pairs:[
+  {w:"blessing", focus:"Suffering and inequality", sim:"Both show people in poorer, distant places from an outsider’s view.", diff:"Dharker celebrates shared joy; Duffy condemns readers’ indifference."},
+  {w:"tyger", focus:"Power, violence and suffering", sim:"Both confront destructive power.", diff:"Blake questions a creator of fierce power; Duffy looks at human violence and apathy."},
+  {w:"hp2", focus:"Memory and trauma", sim:"Both explore how memory and time shape experience.", diff:"Duffy’s memories are traumatic; Fanthorpe’s child’s experience is innocent and confused."}
+ ],
+ lang:[
+  {q:"spools of suffering", tech:"Sibilance and metaphor", eff:"The soft ‘s’ sounds hush the reader; film rolls are packed with human pain."},
+  {q:"as though this were a church and he / a priest preparing to intone a Mass", tech:"Simile and religious imagery", eff:"Developing photos becomes a solemn ritual, like honouring the dead."},
+  {q:"A hundred agonies in black and white", tech:"Metaphor and contrast", eff:"Each photo is a person’s agony; ‘black and white’ also suggests moral clarity."},
+  {q:"he stares impassively", tech:"Adverb choice", eff:"He has become numb, or detached, to survive."}
+ ],
+ struct:[
+  {f:"Four regular six-line stanzas", eff:"Controlled form mirrors the ‘ordered rows’ and his attempt to stay in control of chaotic memories."},
+  {f:"Regular rhyme scheme", eff:"Order on the surface; disturbance underneath."},
+  {f:"Contrasts between England and war zones", eff:"‘Rural England’ with ‘ordinary pain’ is set against places where ‘fields … explode’."},
+  {f:"Circular movement: home, memory, back to work", eff:"The cycle of witnessing and neglect will repeat."}
+ ]
+},
+{
+ id:"tyger", title:"The Tyger", poet:"William Blake",
+ core:"The speaker asks, with awe and fear, what kind of creator could make something as beautiful and terrifying as the tiger.",
+ context:[
+  "Published in 1794 in Songs of Experience, as a partner to ‘The Lamb’ in Songs of Innocence.",
+  "Blake was a Christian but questioned organised religion. The poem asks why a good God would create evil and danger.",
+  "Written during the Industrial Revolution: the creator is pictured as a blacksmith at a forge."
+ ],
+ form:"Six quatrains in rhyming couplets (AABB), with a strong, mostly trochaic beat. The first and last stanzas are almost the same.",
+ themes:[
+  {t:"Power and mystery of creation", q:"What immortal hand or eye, / Could frame thy fearful symmetry?", n:"The creator is unknowable and immensely strong."},
+  {t:"Innocence and experience; good and evil", q:"Did he who made the Lamb make thee?", n:"Can gentleness and terror have the same maker?"},
+  {t:"Beauty and danger", q:"Tyger Tyger, burning bright", n:"The tiger is magnificent and threatening at once."}
+ ],
+ lines:[
+  {q:"Tyger Tyger, burning bright, / In the forests of the night", m:"Fire against darkness: beauty, energy and danger from the start."},
+  {q:"What the hammer? what the chain, / In what furnace was thy brain?", m:"Rapid questions picture a blacksmith forging the tiger."},
+  {q:"Did he who made the Lamb make thee?", m:"The central question: innocence and terror side by side."},
+  {q:"Dare frame thy fearful symmetry?", m:"‘Could’ becomes ‘Dare’: the question shifts from ability to audacity."}
+ ],
+ pairs:[
+  {w:"mld", focus:"Power, good and evil", sim:"Both explore frightening power.", diff:"Blake’s creator remains a mystery; Browning’s Duke reveals his own cruelty."},
+  {w:"pbb", focus:"Evil and creation", sim:"Both confront the presence of evil.", diff:"Blake asks where it comes from; MacNeice begs to be protected from it."},
+  {w:"lbdsm", focus:"A beautiful, dangerous force", sim:"Both present beauty that is also dangerous.", diff:"Blake questions the maker; Keats shows the damage done to the victim."}
+ ],
+ lang:[
+  {q:"fearful symmetry", tech:"Juxtaposition / oxymoron", eff:"Perfect design and terror combined."},
+  {q:"hammer … chain … furnace … anvil", tech:"Semantic field of the forge (industrial imagery)", eff:"Creation is pictured as hard, dangerous labour."},
+  {q:"When the stars threw down their spears / And water’d heaven with their tears", tech:"Personification", eff:"The heavens surrender or weep; the meaning is left open."},
+  {q:"burning bright", tech:"Fire imagery and alliteration", eff:"Energy, beauty and danger."}
+ ],
+ struct:[
+  {f:"Six quatrains with AABB rhyme", eff:"Regular pattern echoes ‘symmetry’ and a hammering beat."},
+  {f:"Strong trochaic rhythm (stress on the first syllable)", eff:"Creates a chant-like, urgent pulse."},
+  {f:"Almost all questions, none answered", eff:"The reader is left in awe and uncertainty."},
+  {f:"Cyclical: last stanza repeats the first, changing ‘Could’ to ‘Dare’", eff:"The questions remain, but the tone becomes more fearful."}
+ ]
+},
+{
+ id:"mld", title:"My Last Duchess", poet:"Robert Browning",
+ core:"A Duke shows a visitor a portrait of his late wife and, without meaning to, reveals that he had her killed for not valuing him enough.",
+ context:[
+  "Published in 1842. Set in Renaissance Italy and probably based on Alfonso II, Duke of Ferrara, whose young wife died in suspicious circumstances in 1561.",
+  "The Duke is speaking to an envoy who has come to arrange his next marriage.",
+  "Explores power, jealousy and the control of women in a male-dominated, aristocratic world."
+ ],
+ form:"A dramatic monologue in rhyming couplets (iambic pentameter), with heavy enjambment, in one long verse paragraph.",
+ themes:[
+  {t:"Power and control", q:"since none puts by / The curtain I have drawn for you, but I", n:"He now controls who sees her, even as a painting."},
+  {t:"Jealousy and possession", q:"she liked whate’er / She looked on, and her looks went everywhere.", n:"Her friendliness to everyone enraged him."},
+  {t:"Pride and status", q:"My gift of a nine-hundred-years-old name", n:"He values his family name above love."}
+ ],
+ lines:[
+  {q:"That’s my last Duchess painted on the wall, / Looking as if she were alive.", m:"‘My’ suggests ownership; ‘as if she were alive’ hints she is dead."},
+  {q:"since none puts by / The curtain I have drawn for you, but I", m:"Total control of her image."},
+  {q:"I gave commands; / Then all smiles stopped together.", m:"Euphemism strongly implies he ordered her death, without saying so."},
+  {q:"Notice Neptune, though, / Taming a sea-horse", m:"His final artwork symbolises his wish to dominate."}
+ ],
+ pairs:[
+  {w:"lbdsm", focus:"Love, gender, power and control", sim:"Both women are seen only through male eyes.", diff:"The Duke has control; the knight has lost it."},
+  {w:"tyger", focus:"Power and evil", sim:"Both explore frightening power.", diff:"Blake’s creator is a mystery; Browning’s Duke reveals his own cruelty."},
+  {w:"s116", focus:"Thoughts about relationships", sim:"Both are male speakers on love.", diff:"Shakespeare’s love is constant and selfless; the Duke’s is possessive."}
+ ],
+ lang:[
+  {q:"my last Duchess", tech:"Possessive pronoun", eff:"She is one of a series of possessions."},
+  {q:"spot of joy", tech:"Repeated phrase", eff:"Reveals his jealousy of her ordinary happiness."},
+  {q:"I choose / Never to stoop", tech:"Irony", eff:"He thinks he is dignified but exposes his arrogance."},
+  {q:"Taming a sea-horse … cast in bronze for me!", tech:"Symbolism", eff:"Control of the wild; the exclamation shows pride in owning things."}
+ ],
+ struct:[
+  {f:"Dramatic monologue", eff:"Only the Duke speaks, so he reveals more than he intends."},
+  {f:"Rhyming couplets with enjambment", eff:"Tight control (rhyme) against rambling speech (enjambment): his polish cannot hide his menace."},
+  {f:"Caesura in ‘I gave commands; / Then all smiles stopped together.’", eff:"The pause makes the threat chillingly calm."},
+  {f:"Late reveal, then a calm return to business", eff:"He moves straight on to the dowry and a statue: his coldness is shocking."}
+ ]
+},
+{
+ id:"hc", title:"Half-caste", poet:"John Agard",
+ core:"The speaker challenges the offensive term ‘half-caste’ and the prejudice behind it, demanding the listener use ‘de whole’ of their mind.",
+ context:[
+  "Agard was born in Guyana in 1949 to parents of mixed heritage and moved to Britain in 1977.",
+  "‘Half-caste’ was a common, offensive label for people of mixed race. The poem was published in 1996.",
+  "Written in Caribbean Creole, it resists the idea that standard English is the only valid voice."
+ ],
+ form:"Free verse with no regular rhyme or stanza length; mostly lower case; little punctuation (often slashes).",
+ themes:[
+  {t:"Racism and prejudice", q:"Explain yuself / wha yu mean / when you say half-caste", n:"The prejudiced listener must justify the label."},
+  {t:"Identity and wholeness", q:"I offer yu half-a-hand", n:"The literal ‘half’ shows how absurd and insulting the term is."},
+  {t:"Language and resistance", q:"wid de whole of yu eye / an de whole of yu ear / an de whole of yu mind", n:"The listener must open their mind fully."}
+ ],
+ lines:[
+  {q:"Excuse me / standing on one leg / I’m half-caste", m:"Mock-politeness and a comic image of being ‘half’."},
+  {q:"Explain yuself", m:"Repeated imperative: the burden of explanation moves to the listener."},
+  {q:"I dream half-a-dream", m:"Absurd image shows the term’s dehumanising logic."},
+  {q:"an I will tell yu / de other half / of my story", m:"The ending turns ‘half’ into a promise: the listener has only heard part."}
+ ],
+ pairs:[
+  {w:"sfmt", focus:"Concerns about language and identity", sim:"Both defend a language and identity.", diff:"Agard confronts a prejudiced listener; Bhatt explores an inner fear."},
+  {w:"if", focus:"What it means to be a whole person", sim:"Both deal with what makes a complete person.", diff:"Kipling sets a prescribed ideal; Agard rejects other people’s labels."},
+  {w:"remember", focus:"Feelings", sim:"Both speakers address a ‘you’ directly to change their thinking.", diff:"Agard is angry and satirical; Rossetti is tender and selfless."}
+ ],
+ lang:[
+  {q:"half-caste canvas", tech:"Analogy (Picasso mixing colours)", eff:"Art that mixes colours is admired, so the label is illogical."},
+  {q:"mix a black key / wid a white key", tech:"Musical analogy (Tchaikovsky)", eff:"Mixture creates beauty: a ‘half-caste symphony’."},
+  {q:"half-a-hand", tech:"Satire / literal interpretation", eff:"Taking ‘half’ literally shows how insulting the word is."},
+  {q:"yu / wid / de", tech:"Creole spelling (phonetic, non-standard English)", eff:"Asserts his own voice and identity."}
+ ],
+ struct:[
+  {f:"Creole spelling and lack of punctuation", eff:"Rejects standard English as the only ‘correct’ voice."},
+  {f:"Repeated questions and direct address", eff:"Turns the speaker from the one being judged into the one asking the questions."},
+  {f:"Shift from ‘half’ to ‘whole’ at the end", eff:"Asserts full humanity and challenges the reader."}
+ ]
+},
+{
+ id:"dngg", title:"Do not go gentle into that good night", poet:"Dylan Thomas",
+ core:"A son urges his dying father to fight against death with all his passion.",
+ context:[
+  "Written and first published in 1951, when the poet’s father, David John Thomas, was old, ill and going blind.",
+  "Thomas was Welsh. He uses examples of wise, good, wild and grave men to argue that everyone should resist death.",
+  "A strict, traditional form contains intense private grief."
+ ],
+ form:"A villanelle: 19 lines in five tercets and a final quatrain, with only two rhymes and two repeating refrains.",
+ themes:[
+  {t:"Defiance of death", q:"Rage, rage against the dying of the light.", n:"Death must be resisted, not accepted."},
+  {t:"Love and grief for a father", q:"And you, my father, there on the sad height", n:"The general argument becomes a personal plea."},
+  {t:"Regret and a life’s worth", q:"Because their words had forked no lightning they / Do not go gentle", n:"Men fight death because they have not yet achieved enough."}
+ ],
+ lines:[
+  {q:"Do not go gentle into that good night", m:"The imperative refrain; ‘good night’ is a euphemism for death."},
+  {q:"Rage, rage against the dying of the light.", m:"Repetition and alliteration make resistance urgent and passionate."},
+  {q:"Blind eyes could blaze like meteors and be gay", m:"Even the dying can burn with life; perhaps a reference to his father’s blindness."},
+  {q:"Curse, bless, me now with your fierce tears, I pray.", m:"He wants any strong emotion from his father, as long as he fights."}
+ ],
+ pairs:[
+  {w:"remember", focus:"Responses to death", sim:"Both face approaching death and separation.", diff:"Thomas demands resistance; Rossetti accepts death and releases her loved one from grief."},
+  {w:"p39", focus:"Feelings about fathers", sim:"Both are a child’s love for a father.", diff:"Thomas is desperate and pleading; Walker is calm and grateful."},
+  {w:"if", focus:"Advice and endurance", sim:"Both value strength and endurance.", diff:"Kipling wants calm restraint; Thomas wants rage."}
+ ],
+ lang:[
+  {q:"that good night", tech:"Euphemism and metaphor", eff:"Death sounds peaceful, in tension with the command to fight it."},
+  {q:"burn and rave at close of day", tech:"Fire imagery and forceful verbs", eff:"Old age should be full of energy."},
+  {q:"fierce tears", tech:"Oxymoron", eff:"Vulnerability and strength combined."},
+  {q:"the dying of the light", tech:"Metaphor (light as life)", eff:"Life is a light that fades; darkness is death."}
+ ],
+ struct:[
+  {f:"Villanelle with two refrains", eff:"The repeating lines circle like an obsession; the strict form holds overwhelming grief."},
+  {f:"Four kinds of men (wise, good, wild, grave)", eff:"A logical, almost legal argument before the personal plea."},
+  {f:"Both refrains meet in the final stanza", eff:"The argument reaches its climax and turns to ‘my father’."},
+  {f:"Imperatives throughout", eff:"Urgent, desperate tone."}
+ ]
+},
+{
+ id:"remember", title:"Remember", poet:"Christina Rossetti",
+ core:"A dying speaker asks her loved one to remember her, then decides she would rather be forgotten than make them sad.",
+ context:[
+  "Written in 1849 when Rossetti was 19, published in 1862. She was a devout Christian and part of the Pre-Raphaelite circle.",
+  "Victorians lived with high death rates and elaborate mourning customs.",
+  "Rossetti broke off two engagements on religious grounds; love, death and sacrifice recur in her poems."
+ ],
+ form:"A Petrarchan sonnet: an octave (8 lines) and a sestet (6 lines), with the volta at ‘Yet’. Iambic pentameter.",
+ themes:[
+  {t:"Love and remembrance", q:"Remember me when I am gone away", n:"She fears being forgotten."},
+  {t:"Death and separation", q:"Gone far away into the silent land", n:"Death is a distant, quiet place."},
+  {t:"Selfless love", q:"Better by far you should forget and smile / Than that you should remember and be sad.", n:"The loved one’s happiness matters more than her memory."}
+ ],
+ lines:[
+  {q:"Remember me when I am gone away, / Gone far away into the silent land", m:"The opening imperative expresses her need to be remembered."},
+  {q:"When you can no more hold me by the hand", m:"Touch and intimacy will be lost."},
+  {q:"Yet if you should forget me for a while / And afterwards remember, do not grieve", m:"The volta: she reverses her demand."},
+  {q:"Better by far you should forget and smile / Than that you should remember and be sad.", m:"Selfless conclusion; the opposites ‘smile’ and ‘sad’ make it memorable."}
+ ],
+ pairs:[
+  {w:"s116", focus:"Love and time", sim:"Both sonnets explore love facing time and death.", diff:"Shakespeare insists love never changes; Rossetti accepts being forgotten."},
+  {w:"dngg", focus:"Responses to death", sim:"Both face death directly.", diff:"Thomas demands resistance; Rossetti chooses acceptance and comfort."},
+  {w:"piano", focus:"Remembering", sim:"Both explore the emotional effect of memory.", diff:"Lawrence is overwhelmed by memory; Rossetti does not want memory to cause pain."},
+  {w:"hc", focus:"Feelings", sim:"Both speak directly to a ‘you’.", diff:"Rossetti is gentle and selfless; Agard is confrontational."}
+ ],
+ lang:[
+  {q:"the silent land", tech:"Euphemism and metaphor", eff:"Softens death into a quiet, distant place."},
+  {q:"hold me by the hand", tech:"Tactile imagery", eff:"Physical intimacy that will be lost."},
+  {q:"darkness and corruption", tech:"Imagery of decay", eff:"Acknowledges the body’s decay and uncertainty about what follows."},
+  {q:"forget and smile / … remember and be sad", tech:"Antithesis", eff:"Balanced opposites make her final choice clear."}
+ ],
+ struct:[
+  {f:"Petrarchan sonnet: octave then sestet", eff:"The octave asks to be remembered; the sestet changes her mind."},
+  {f:"Volta at ‘Yet’", eff:"A clear turn from self-focused need to care for the survivor."},
+  {f:"Repetition of ‘remember’ in the octave", eff:"Insistent, almost pleading, before she lets go."}
+ ]
+}
+];
+
+const FORM_SHORT = {
+ if:"One long sentence over four eight-line stanzas; regular rhyme",
+ pbb:"Prayer-like refrain; stanzas lengthen; one-line ending",
+ blessing:"Free verse; four uneven stanzas",
+ sfmt:"Free verse; English, Gujarati, English sections",
+ hp2:"Free verse in eleven tercets with brackets",
+ piano:"Three quatrains in rhyming couplets",
+ hs:"One continuous stanza; second person, present tense",
+ s116:"Shakespearean sonnet with closing couplet",
+ lbdsm:"Ballad quatrains with a shortened fourth line",
+ p39:"Free verse; short lines and single-word lines",
+ wp:"Four six-line stanzas with regular rhyme",
+ tyger:"Six AABB quatrains; first stanza repeated at the end",
+ mld:"Dramatic monologue in rhyming couplets",
+ hc:"Free verse in Creole; slashes instead of full stops",
+ dngg:"Villanelle: 19 lines, two refrains",
+ remember:"Petrarchan sonnet: octave and sestet"
+};
+
+const GLOSSARY = [
+ ["Sonnet","A 14-line poem, often about love or making an argument."],
+ ["Ballad","A story-telling poem with regular stanzas and a song-like rhythm."],
+ ["Dramatic monologue","One speaker talks to a silent listener and reveals their character."],
+ ["Villanelle","A 19-line poem with two refrains that repeat in a fixed pattern."],
+ ["Free verse","Poetry with no regular rhyme scheme or metre."],
+ ["Quatrain","A four-line stanza."],
+ ["Tercet","A three-line stanza."],
+ ["Enjambment","A sentence runs on past the end of a line without punctuation."],
+ ["Caesura","A pause in the middle of a line, usually marked by punctuation."],
+ ["Volta","A turn or shift in the argument or feeling of a poem."],
+ ["Refrain","A line or phrase repeated at intervals through a poem."],
+ ["Anaphora","Repeating the same word or phrase at the start of lines or clauses."],
+ ["Personification","Giving human qualities to something that is not human."],
+ ["Oxymoron","Two contradictory words placed together, such as ‘silent noise’."],
+ ["Sibilance","Repeated hissing ‘s’ or ‘sh’ sounds."],
+ ["Semantic field","A group of words linked by topic, such as words about religion."],
+ ["Euphemism","A mild word used in place of something harsh, such as ‘good night’ for death."],
+ ["Juxtaposition","Placing two contrasting ideas or images side by side."],
+ ["Antithesis","Opposites placed in a balanced structure, such as ‘smile’ and ‘sad’."],
+ ["Pathetic fallacy","Weather or nature reflecting a mood, such as ‘no birds sing’."],
+ ["Imperative","A command, such as ‘Rage, rage’ or ‘Explain yuself’."],
+ ["Cyclical structure","The ending returns to the opening image or line."],
+ ["Iambic pentameter","Ten syllables per line in an unstressed / stressed pattern."],
+ ["Neologism","An invented word, such as ‘Gettinguptime’."]
+];
+
+const PAIRINGS = [
+ {a:"if", b:"pbb", focus:"Thoughts about life and the future: hope or despair",
+  intro:"Kipling presents the future as a series of tests that can be passed through self-discipline, whereas MacNeice imagines a future that threatens to destroy individual freedom and conscience. Both address a vulnerable young figure, but their attitudes to what lies ahead could hardly be further apart.",
+  tops:[
+   "Both speakers imagine a threatening future, but with different degrees of confidence: “keep your head” assumes resilience is possible, while “I am not yet born; O hear me” is a plea from total dependence.",
+   "Repeated openings turn private worries into urgent arguments: the instructive “If you can” builds conditions for maturity, while the prayer-like “I am not yet born” intensifies vulnerability.",
+   "The poems differ in who controls a person’s fate: “you’ll be a Man, my son!” rewards self-mastery, whereas “Let them not make me a stone” fears forces that remove moral choice.",
+   "Form reveals contrasting attitudes: Kipling’s regular stanzas and delayed main clause suggest control, while MacNeice’s lengthening stanzas and abrupt “Otherwise kill me.” make danger feel cumulative."
+  ], contrast:"Confident advice versus a desperate plea."},
+ {a:"mld", b:"lbdsm", focus:"Love, gender, power, obsession and control",
+  intro:"Both Browning and Keats portray relationships distorted by unequal power, but Browning exposes a possessive man who controls the story of a woman, whereas Keats presents a knight who appears to have been enthralled and abandoned by a mysterious woman.",
+  tops:[
+   "Both poems show desire becoming control: “my last Duchess” suggests ownership, while “in thrall” makes the knight a captive. Yet the Duke speaks from authority and the knight from powerlessness.",
+   "The women are filtered through male speakers, so their motives are uncertain: the Duke resents the Duchess’s “spot of joy”; the knight describes the lady’s “wild wild eyes”.",
+   "Both link desire with suffering or death, but responsibility differs: “I gave commands” implies the Duchess’s death, while “Alone and palely loitering” frames the knight’s ruin.",
+   "Their forms show different kinds of power: Browning’s monologue and controlled couplets expose the Duke; Keats’s ballad, short fourth lines and circular ending trap the knight."
+  ], contrast:"The Duke controls; the knight is controlled."},
+ {a:"piano", b:"hs", focus:"Childhood, vulnerability, pain and loss",
+  intro:"Lawrence and Scannell both use vivid sensory detail to revisit childhood, but Lawrence’s adult speaker mourns a lost sense of security, while Scannell places the reader inside a child’s game that turns into abandonment.",
+  tops:[
+   "Both poets begin with absorbing childhood experience: “Softly, in the dusk” creates gentle recollection, while “Call out. Call loud” captures excitement.",
+   "Sound and setting show safety turning to vulnerability: “the tingling strings” connects music with love, whereas “the darkening garden” makes a familiar place threatening.",
+   "Both depict loss, but the causes differ: Lawrence’s “I weep like a child for the past” is grief for time passing; Scannell’s “where are they who sought you?” is exclusion and betrayal.",
+   "Structure controls when the pain arrives: Lawrence’s three regular stanzas move from memory to tears; Scannell’s single stanza delays the discovery until the final question."
+  ], contrast:"Grief for a lost refuge versus the shock of abandonment."},
+ {a:"piano", b:"p39", focus:"Parents and children; memory",
+  intro:"Both poets explore how a parent stays emotionally present through memory, but Lawrence experiences remembering as an overwhelming return to a lost childhood, whereas Walker discovers her father’s influence continuing in her adult independence.",
+  tops:[
+   "Both use everyday domestic memories to show attachment: “a mother who smiles as she sings” evokes security; “He taught me how” makes ordinary teaching an act of love.",
+   "Their tones differ despite shared loss: Lawrence weeps for a past he cannot recover; Walker begins “How I miss my father” but moves to celebration.",
+   "The parents shape identity differently: “my manhood is cast / Down” shows memory overcoming adult control, while “Now I look and cook just like him” affirms continuity.",
+   "Contrasting forms mirror their relationships with memory: Lawrence’s rhyming couplets recreate the music that pulls him back; Walker’s free verse lets memories unfold into affirmation."
+  ], contrast:"Memory as collapse versus memory as inheritance."},
+ {a:"sfmt", b:"hc", focus:"Identity and language: fear, positive and negative attitudes",
+  intro:"Bhatt and Agard both resist the reduction of identity to one approved language or label. Bhatt dramatises fear of losing her mother tongue before its return, whereas Agard directly confronts the prejudice behind a term used for people of mixed heritage.",
+  tops:[
+   "Both connect language with identity and power: “your mother tongue” makes language intimate and inherited; “Explain yuself” turns the pressure back on the person using the label.",
+   "Both challenge language hierarchies, but in different tones: Bhatt’s “I ask you, what would you do” invites empathy; Agard’s repeated “Explain yuself” is confrontational and satirical.",
+   "Each speaker turns an apparent weakness into resistance: Bhatt’s tongue “grows back” through an extended plant metaphor; Agard’s “half-a-dream” exposes the absurdity of calling a person incomplete.",
+   "Their forms enact their arguments: Bhatt places Gujarati on the page so bilingual identity is visible; Agard’s Creole spelling and direct address refuse the authority of standard English."
+  ], contrast:"Inner fear and regrowth versus open, satirical challenge."},
+ {a:"hp2", b:"hs", focus:"Childhood experience seen from an adult viewpoint; being alone",
+  intro:"Both poets present a child whose understanding differs from the adult world, but Fanthorpe celebrates the child’s imaginative escape from clock-time, while Scannell shows how a child’s confidence collapses into loneliness.",
+  tops:[
+   "Both show children facing unequal power: “Something Very Wrong” parodies adult anger, while “It seems a long time since they went away” reveals how little control the child has over others.",
+   "Children experience their surroundings differently from adults: “time hides tick-less waiting to be born” suggests imaginative freedom; “the darkening garden” registers a threatening change.",
+   "The poems contrast liberation with exclusion: Fanthorpe’s child escapes into “the clockless land for ever”; Scannell’s child is left alone when the game ends.",
+   "Endings and pacing create the emotional difference: Fanthorpe’s drifting time-words create a timeless interval; Scannell’s single stanza and delayed discovery turn excitement into shock."
+  ], contrast:"Escape into freedom versus abandonment into isolation."},
+ {a:"tyger", b:"mld", focus:"Power, ambition, good and evil",
+  intro:"Blake and Browning both explore disturbing forms of power, but Blake questions the nature of an unknowable creator, whereas Browning lets a human ruler reveal his own cruelty through his speech.",
+  tops:[
+   "Both question what happens when great power is joined to fear: “What immortal hand or eye” evokes a creator of immense strength; “I gave commands” exposes the Duke’s deadly authority.",
+   "The speakers’ attitudes to power differ: “fearful symmetry” mixes admiration with dread; the Duke treats control of the portrait as his privilege: “none puts by / The curtain I have drawn for you, but I”.",
+   "Neither poem gives a simple moral answer: Blake asks “Did he who made the Lamb make thee?” without answering; the Duke incriminates himself, leaving readers to infer his crime.",
+   "Formal control has different effects: Blake’s AABB quatrains and the ‘Could’ to ‘Dare’ shift leave questions unresolved; Browning’s couplets and enjambment imitate polished speech that cannot hide possessiveness."
+  ], contrast:"Questioning a mysterious power versus exposing its abuse."},
+ {a:"s116", b:"lbdsm", focus:"Love, control and time",
+  intro:"Shakespeare defines true love as steadfast and unaffected by time, while Keats’s ballad presents an alluring relationship whose uncertainty and aftermath undermine romantic ideals.",
+  tops:[
+   "Both explore love’s power but define it differently: “an ever-fixed mark” presents love as a stable guide; “in thrall” suggests love can overpower judgement.",
+   "Time tests the relationships in contrasting ways: “Love’s not Time’s fool” insists love survives ageing; “The sedge has withered from the lake” links the knight to decay.",
+   "The speakers differ in certainty: Shakespeare declares “Love is not love / Which alters”; Keats leaves readers unsure whether the lady is cruel, supernatural or imagined.",
+   "Form reinforces permanence versus uncertainty: the sonnet’s argument and closing couplet create confidence; Keats’s ballad quatrains and circular ending keep the knight trapped."
+  ], contrast:"Constant, ideal love versus destructive enchantment."}
+];
+
+const EXTRA_PAIRS = [
+ "Blessing + War Photographer: suffering and inequality; Dharker finds shared joy, Duffy exposes distant indifference.",
+ "Remember + Sonnet 116: love and time; Rossetti accepts being forgotten, Shakespeare insists love never alters.",
+ "Do not go gentle + Remember: responses to death; Thomas urges resistance, Rossetti allows release.",
+ "Poem at Thirty-Nine + Do not go gentle: feelings about fathers; Walker is grateful and calm, Thomas desperate.",
+ "If– + Half-past Two: adult authority; Kipling values self-command, Fanthorpe questions adults’ narrow rules.",
+ "Half-caste + Remember: feelings addressed to a ‘you’; Agard confronts, Rossetti comforts."
+];
+
+const PAST_QS = [
+ ["Jan 2023","Compare how the writers present the passing of time in ‘Half-past Two’ and ‘Sonnet 116’.","hp2","s116"],
+ ["Jan 2023","Compare the ways the writers present the story of an event in ‘Blessing’ and one other poem from the anthology.","blessing",""],
+ ["Jan 2023 R","Compare how the writers present feelings about fathers in ‘Poem at Thirty-Nine’ and ‘Do not go gentle into that good night’.","p39","dngg"],
+ ["Jan 2023 R","Compare the ways the writers present loss in ‘Search For My Tongue’ and one other poem from the anthology.","sfmt",""],
+ ["Jun 2023","Compare how the writers present concerns about language in ‘Search For My Tongue’ and ‘Half-caste’.","sfmt","hc"],
+ ["Jun 2023","Compare the ways the writers present family relationships in ‘Poem at Thirty-Nine’ and one other poem from the anthology.","p39",""],
+ ["Jun 2023 R","Compare how the writers present thoughts about life in ‘If–’ and ‘Prayer Before Birth’.","if","pbb"],
+ ["Jun 2023 R","Compare the ways the writers present love for another person in ‘Piano’ and one other poem from the anthology.","piano",""],
+ ["Nov 2023","Compare how the writers present their thoughts about relationships in ‘Sonnet 116’ and ‘My Last Duchess’.","s116","mld"],
+ ["Nov 2023","Compare the ways the writers present emotions in ‘Do not go gentle into that good night’ and one other poem from the anthology.","dngg",""],
+ ["May 2024","Compare how the writers present feelings in ‘Half-caste’ and ‘Remember’.","hc","remember"],
+ ["May 2024","Compare the ways the writers present being alone in ‘Half-past Two’ and one other poem from the anthology.","hp2",""],
+ ["May 2024 R","Compare how the writers present remembering in ‘Piano’ and ‘Remember’.","piano","remember"],
+ ["May 2024 R","Compare the ways the writers present giving advice in ‘If–’ and one other poem from the anthology.","if",""],
+ ["Nov 2024","Compare how the writers present the effect of the lady on the knight in ‘La Belle Dame sans Merci’ and the powerful animal in ‘The Tyger’.","lbdsm","tyger"],
+ ["Nov 2024","Compare the ways the writers present vivid descriptions in ‘Hide and Seek’ and one other poem from the anthology.","hs",""],
+ ["Jun 2025","Compare the ways the writers present a strong point of view in ‘Prayer Before Birth’ and one other poem from the anthology.","pbb",""]
+];
+
+const MCQ_SETS = [
+ {id:"mc-form", title:"Forms and shapes", qs:[
+  {q:"Which poem is a villanelle?", o:["Remember","Do not go gentle into that good night","Sonnet 116","The Tyger"], a:1, ex:"19 lines, five tercets and a quatrain, two refrains: ‘Do not go gentle…’ and ‘Rage, rage…’."},
+  {q:"Which poem is a dramatic monologue?", o:["My Last Duchess","Piano","Blessing","If–"], a:0, ex:"Only the Duke speaks, to a silent envoy, and reveals more than he intends."},
+  {q:"Which poem places a section in another language and script in the middle?", o:["Half-caste","Blessing","Search For My Tongue","Poem at Thirty-Nine"], a:2, ex:"The Gujarati section makes the reader experience not understanding a language."},
+  {q:"‘Remember’ turns at the word…", o:["‘Better’","‘Yet’","‘When’","‘Gone’"], a:1, ex:"The volta at ‘Yet’ begins the sestet of the Petrarchan sonnet."},
+  {q:"Which poem is one continuous stanza written in the second person (‘you’)?", o:["Hide and Seek","Half-past Two","War Photographer","Prayer Before Birth"], a:0, ex:"The unbroken stanza and ‘you’ keep the reader inside the child’s experience until the final question."},
+  {q:"Which poem is a single sentence across four stanzas?", o:["The Tyger","If–","Remember","Piano"], a:1, ex:"The main clause (‘Yours is the Earth…’) is held back until the end."},
+  {q:"In the last stanza of ‘The Tyger’, which word replaces ‘Could’?", o:["Would","Did","Dare","Should"], a:2, ex:"‘Dare frame thy fearful symmetry?’ shifts the question from ability to audacity."},
+  {q:"‘La Belle Dame sans Merci’ is best described as…", o:["A sonnet","A ballad with a frame narrative","A villanelle","A dramatic monologue"], a:1, ex:"An unnamed questioner opens, then the knight tells his story in ballad quatrains."},
+  {q:"Which poem has three quatrains made of rhyming couplets?", o:["Piano","Blessing","Half-caste","Search For My Tongue"], a:0, ex:"The musical couplets echo the piano and the hymns."},
+  {q:"Which poem uses four regular six-line stanzas?", o:["War Photographer","Poem at Thirty-Nine","If–","Hide and Seek"], a:0, ex:"The ordered stanzas mirror the ‘ordered rows’ and the photographer’s attempt at control."}
+ ]},
+ {id:"mc-meaning", title:"Meanings and interpretations", qs:[
+  {q:"‘I gave commands; / Then all smiles stopped together.’ What does this most likely suggest?", o:["The Duchess left the Duke","The Duke had the Duchess killed","The Duke told her to stop smiling at him","The painter stopped work"], a:1, ex:"A euphemism: never stated directly, which makes it more chilling."},
+  {q:"Why does ‘Prayer Before Birth’ end ‘Otherwise kill me.’?", o:["The child is angry with its parents","Losing your humanity would be worse than never living","The child is afraid of animals","It is a joke"], a:1, ex:"The short ultimatum after long lists makes moral destruction seem worse than death."},
+  {q:"In ‘Blessing’, ‘small bones’ reminds the reader…", o:["that the children are thin and fragile because of poverty","that the children are young and playful","that water is heavy","that the pipe is old"], a:0, ex:"The joyful ending is undercut by a reminder of hardship."},
+  {q:"Why is the boy in ‘Half-past Two’ stuck?", o:["He is locked in","He cannot tell the time, and his teacher forgot to teach him","He wants to stay","He is ill"], a:1, ex:"‘She hadn’t taught him Time’: the punishment is unfair."},
+  {q:"The last line of ‘War Photographer’ criticises…", o:["the photographer","the editor","readers who do not care","the soldiers"], a:2, ex:"‘they do not care’: sympathy at home is brief and comfortable."},
+  {q:"In ‘Sonnet 116’, ‘an ever-fixed mark’ compares love to…", o:["a scar","a landmark or lighthouse that guides ships","a grade","a signature"], a:1, ex:"Love is a fixed guide in storms (‘tempests’)."},
+  {q:"How does ‘Poem at Thirty-Nine’ end?", o:["In despair","With anger at her father","With confidence that her father would admire who she has become","With a question"], a:2, ex:"‘He would have grown / to admire / the woman I’ve become’."},
+  {q:"What is the effect of ‘Explain yuself’ in ‘Half-caste’?", o:["It apologises","It moves the burden of explanation onto the prejudiced listener","It asks for directions","It praises the listener"], a:1, ex:"The repeated imperative reverses who is being judged."},
+  {q:"In ‘La Belle Dame sans Merci’, ‘Thee hath in thrall’ means…", o:["has set you free","has enslaved or captured you","has married you","has forgotten you"], a:1, ex:"The knight is trapped by the lady’s enchantment."},
+  {q:"The ending of ‘Search For My Tongue’ is…", o:["hopeful: the mother tongue blossoms","bitter: the language is lost","neutral","angry"], a:0, ex:"‘it blossoms out of my mouth’: heritage survives."}
+ ]},
+ {id:"mc-exam", title:"Exam technique", qs:[
+  {q:"In a Grade 8–9 comparison, each main paragraph should…", o:["focus on one poem","discuss both poems","retell the story","list techniques"], a:1, ex:"Compare throughout. Never write a whole paragraph on one poem."},
+  {q:"Which introduction opening is strongest?", o:["‘In this essay I will compare two poems.’","‘Both Lawrence and Walker explore memories of a parent; however, whereas Lawrence is overwhelmed by loss, Walker finds continuity.’","‘Piano is a poem by D H Lawrence.’","‘Both poems are about parents and are the same.’"], a:1, ex:"It answers the question and sets up a similarity and a difference straight away."},
+  {q:"Which linking word should you avoid starting a sentence with?", o:["However","Similarly","Whereas","Both"], a:2, ex:"Use ‘whereas’ in the middle of a sentence: ‘Lawrence…, whereas Walker…’."},
+  {q:"A Question 3 names one poem. What do you do?", o:["Write about that poem only","Choose a second anthology poem that gives a clear similarity and difference","Use an unseen poem","Compare it with a novel"], a:1, ex:"Pick the poem you can compare best, not the first one you think of."},
+  {q:"How should you use context?", o:["Write a paragraph of biography","Only where it helps explain the poem’s meaning","Never mention it","Start every paragraph with it"], a:1, ex:"Context is not assessed directly here. Marks come from analysis and comparison."},
+  {q:"Which comment earns more credit?", o:["‘This is a metaphor.’","‘This tells the reader he is sad.’","‘The verb “Betrays” suggests memory acts against his will, as if his own feelings have turned on him.’","‘This is a good quote.’"], a:2, ex:"Zoom in on one word and explain its effect and why the poet chose it."},
+  {q:"The best quotations are…", o:["long, to show you know the poem","short, accurate and built into your sentence","paraphrased only","from the study guide"], a:1, ex:"Short quotations leave room for analysis. If unsure, refer precisely instead."},
+  {q:"A conclusion should…", o:["add a new quotation","repeat the whole essay","return to the question with the main similarity and difference","be skipped"], a:2, ex:"Two or three sentences. No new quotations."},
+  {q:"Which phrase shows you can offer alternative interpretations?", o:["‘This proves that…’","‘This could also suggest…’","‘Obviously…’","‘Everyone feels…’"], a:1, ex:"Tentative language shows a thoughtful, questioning reader."},
+  {q:"In ‘My Last Duchess’, why say ‘Browning presents the Duke as…’ rather than ‘Browning thinks…’?", o:["It is shorter","The speaker is a character; the poet may not share his views","Browning was a Duke","It does not matter"], a:1, ex:"Separate the speaker from the poet, above all in a dramatic monologue."}
+ ]}
+];
+
+const SPELL_SETS = [
+ {id:"sp-poets", title:"Poets’ names", note:"Type the poet’s surname.", qs:[
+  ["Wrote ‘If–’","Kipling"],["Wrote ‘Prayer Before Birth’","MacNeice"],["Wrote ‘Blessing’","Dharker"],["Wrote ‘Search For My Tongue’","Bhatt"],
+  ["Wrote ‘Half-past Two’","Fanthorpe"],["Wrote ‘Piano’","Lawrence"],["Wrote ‘Hide and Seek’","Scannell"],["Wrote ‘Sonnet 116’","Shakespeare"],
+  ["Wrote ‘La Belle Dame sans Merci’","Keats"],["Wrote ‘Poem at Thirty-Nine’","Walker"],["Wrote ‘War Photographer’","Duffy"],["Wrote ‘The Tyger’","Blake"],
+  ["Wrote ‘My Last Duchess’","Browning"],["Wrote ‘Half-caste’","Agard"],["Wrote ‘Do not go gentle into that good night’","Thomas"],["Wrote ‘Remember’","Rossetti"]
+ ]},
+ {id:"sp-terms", title:"Technical terms", note:"Type the term that matches the definition.", qs:[
+  ["Giving human qualities to something non-human","personification"],["A word that imitates a sound","onomatopoeia"],["A sentence running over the end of a line","enjambment"],
+  ["A pause in the middle of a line","caesura"],["Placing contrasting ideas side by side","juxtaposition"],["Repeated consonant sounds at the start of nearby words","alliteration"],
+  ["Repeated ‘s’ sounds","sibilance"],["Two contradictory words together","oxymoron"],["A 19-line poem with two refrains","villanelle"],
+  ["One speaker addressing a silent listener (two words)","dramatic monologue"],["A four-line stanza","quatrain"],["A turn in a sonnet’s argument","volta"],
+  ["Words or images that create a picture in the mind","imagery"],["The associations a word carries","connotations"],["A mild word used in place of a harsh one","euphemism"],["A repeated line","refrain"]
+ ]},
+ {id:"sp-essay", title:"Essay vocabulary", note:"Type the word that matches the clue.", qs:[
+  ["Being easily hurt (noun, starts with v)","vulnerability"],["The ability to recover from difficulty (noun, starts with r)","resilience"],["Owning or controlling (noun, starts with p)","possession"],
+  ["Controlling someone cleverly or unfairly (noun, starts with m)","manipulation"],["Freedom from control by others (noun, starts with i)","independence"],["Your inner sense of right and wrong (noun, starts with c)","conscience"],
+  ["Something that happens (noun, double c, double r)","occurrence"],["Linking word for a contrast: ‘Lawrence weeps, ______ Walker celebrates’","whereas"],["Having more than one possible meaning (adjective, starts with a)","ambiguous"],
+  ["Gives a feeling of threat (adjective, starts with s)","sinister"],["Without doubt (adverb, starts with d)","definitely"],["Apart, not together (adjective, starts with s)","separate"],
+  ["The Russian composer in ‘Half-caste’","Tchaikovsky"],["Bhatt’s mother tongue","Gujarati"],["The Duke’s wife’s title","Duchess"],["The region Agard’s family comes from (adjective)","Caribbean"]
+ ]}
+];
+
+const SPELL_CHOOSE = {id:"sp-choose", title:"Spot the correct spelling", qs:[
+ {o:["MacNeice","McNiece","MacNiece","Macneice"],a:0},
+ {o:["Scannel","Scannell","Scanell","Scannelle"],a:1},
+ {o:["personification","personnification","personafication","personificaton"],a:0},
+ {o:["enjambement","enjambmant","enjambment","enjamment"],a:2},
+ {o:["Rosetti","Rossetti","Rossette","Rosseti"],a:1},
+ {o:["juxtaposition","juxterposition","juxtapostion","juxtiposition"],a:0},
+ {o:["onomatopoeia","onomatopia","onomatapoeia","onomatopeia"],a:0},
+ {o:["Fanthrope","Fanthorpe","Fanthorp","Fantorpe"],a:1},
+ {o:["rhythm","rythm","rhythym","rythem"],a:0},
+ {o:["simile","similie","simily","similee"],a:0},
+ {o:["metaphore","metafor","metaphor","metaphour"],a:2},
+ {o:["it’s use of imagery","its use of imagery","its’ use of imagery","its’s use of imagery"],a:1}
+]};
+
+const GAP_PARAS = [
+ {id:"gp-intro", title:"Build an introduction", text:"Both Lawrence in ‘Piano’ and Walker in ‘Poem at Thirty-Nine’ explore {0} of a parent. {1}, whereas Lawrence presents memory as an overwhelming force, Walker presents remembering as a source of {2}. Their different {3}, imagery and shifts in {4} reveal contrasting attitudes to loss.",
+  gaps:[["memories","the death","a hobby"],["However","Because","Therefore"],["strength","fear","boredom"],["forms","titles","names"],["tone","rhyme","spelling"]]},
+ {id:"gp-lang", title:"Build a language paragraph", text:"Both poets use vivid language to suggest their parents remain present. In ‘Piano’, the music has an “insidious mastery” over the speaker: “mastery” {0} the song as a controlling force, and “insidious” suggests memory takes hold without his {1}. {2}, Walker’s simple sentence “He taught me how” presents everyday teaching as an act of {3}. Both parents shape their children, but Lawrence experiences this as {4}, while Walker finds a continuing connection.",
+  gaps:[["personifies","rhymes","describes"],["permission","knowledge","piano"],["In contrast","Because","Firstly"],["love","anger","duty"],["emotional vulnerability","happiness","boredom"]]},
+ {id:"gp-struct", title:"Build a structure paragraph", text:"Kipling’s ‘If–’ is a single sentence that withholds its main clause until the final line, so the reader, like the son, must pass every {0} before the reward. {1}, MacNeice’s stanzas grow {2} as the unborn child’s fears multiply, before the poem ends on the abrupt {3} “Otherwise kill me.” Kipling’s form suggests {4}; MacNeice’s suggests mounting panic.",
+  gaps:[["test","stanza","poem"],["By contrast","Similarly","Because"],["longer","shorter","rhyming"],["ultimatum","question","simile"],["control","chaos","anger"]]},
+ {id:"gp-tone", title:"Build a tone paragraph", text:"The speakers’ contrasting tones reveal different attitudes to death. Thomas’s repeated {0} “Rage, rage against the dying of the light” creates an urgent, desperate tone, {1} Rossetti’s sonnet shifts at the {2} “Yet” from pleading to {3}. In the end, Thomas urges his father to fight, while Rossetti chooses to {4} her loved one from grief.",
+  gaps:[["imperative","question","simile"],["whereas","because","therefore"],["volta","refrain","caesura"],["acceptance","anger","fear"],["release","trap","remind"]]}
+];
+
+const SENT_CHOOSE = [
+ {stem:"In ‘War Photographer’, the simile “as though this were a church” suggests…", o:["…that the darkroom is like a church.","…that developing the photographs is a solemn ritual, as if the photographer is honouring the dead like a priest.","…that the photographer goes to church on Sundays."], a:1, ex:"The strongest ending explains the effect and the idea behind the image, not only what it says."},
+ {stem:"Both Kipling and MacNeice imagine the future, but…", o:["…both poems are about the future.","…Kipling trusts the individual to master it, whereas MacNeice fears the world will master the individual.","…If– is longer than Prayer Before Birth."], a:1, ex:"A strong comparison names a difference in attitude, not a surface feature."},
+ {stem:"The repetition of “I am not yet born” in ‘Prayer Before Birth’…", o:["…is repeated many times.","…shows that he is not born.","…gives the poem the urgent rhythm of a prayer, stressing the child’s helplessness before life begins."], a:2, ex:"Name the effect (urgent, prayer-like) and link it to meaning (helplessness)."},
+ {stem:"Browning’s use of the dramatic monologue means that…", o:["…the Duke reveals his own cruelty without meaning to, so the reader judges him.","…the poem is spoken.","…Browning agrees with the Duke."], a:0, ex:"Separate the speaker from the poet, and explain what the form allows the reader to see."},
+ {stem:"In ‘Hide and Seek’, the final question “But where are they who sought you?”…", o:["…is a question.","…turns expected triumph into abandonment, leaving the reader unsettled because it is never answered.","…shows the other children are good at hiding."], a:1, ex:"Explain the effect of the structure, not just the punctuation."},
+ {stem:"Whereas Shakespeare presents love as “an ever-fixed mark”, Keats…", o:["…presents love as an enchantment that leaves the knight “in thrall”, powerless and abandoned.","…also writes about love.","…wrote in 1819."], a:0, ex:"The ending must complete the contrast with evidence from the second poem."},
+ {stem:"Walker’s use of free verse in ‘Poem at Thirty-Nine’…", o:["…has no rhyme.","…lets her memories surface naturally, like a conversation, moving from grief to pride.","…is easy to read."], a:1, ex:"Link the form to the poem’s meaning and emotional movement."},
+ {stem:"The ‘Could’ / ‘Dare’ change in the final stanza of ‘The Tyger’…", o:["…changes one word.","…shows Blake forgot the first stanza.","…shifts the question from whether the creator was able to make the tiger to whether he was bold enough, deepening the speaker’s fear."], a:2, ex:"Zoom in on a single word and explain why the change matters."}
+];
+
+const SENT_OWN = [
+ {stem:"Both Dharker and Duffy present suffering in poorer parts of the world; however, …", model:"…whereas Dharker shows a rare moment of shared joy as the community celebrates the water, Duffy condemns the readers at home whose sympathy lasts only “between the bath and pre-lunch beers”."},
+ {stem:"The euphemism “good night” in Thomas’s refrain suggests…", model:"…that death can seem gentle and peaceful, which makes the command to fight against it more urgent: Thomas refuses to let his father accept that comforting idea."},
+ {stem:"Fanthorpe’s invented words such as “Gettinguptime” show…", model:"…that the child understands time through the events of his day, not through numbers, so adult clock-time is a language he has not yet been taught."},
+ {stem:"In contrast to Bhatt’s private, reflective tone, Agard…", model:"…addresses a prejudiced listener directly, using the repeated imperative “Explain yuself” and satirical images such as “half-a-hand” to expose how absurd the label is."},
+ {stem:"Rossetti’s volta at “Yet” changes the poem because…", model:"…the speaker moves from asking to be remembered to accepting that she might be forgotten, putting her loved one’s happiness (“forget and smile”) above her own need."},
+ {stem:"One way the endings of ‘Piano’ and ‘Poem at Thirty-Nine’ differ is that…", model:"…Lawrence collapses into childlike grief (“I weep like a child for the past”), while Walker ends with quiet confidence that her father “would have grown / to admire / the woman I’ve become”."}
+];
+
+const GUIDE_STEPS = [
+ {t:"What the examiner rewards", body:[
+  "This question rewards two things: analysis of language, form and structure, and comparison of the two poems.",
+  "Context is not assessed directly. Use it only when it helps explain a poet’s choice.",
+  "A Grade 8–9 answer has a clear argument that answers the exact wording of the question, compares throughout, and explains why each method matters."
+ ]},
+ {t:"Choosing your question", body:[
+  "Question 2 names both poems. Question 3 names one and you choose the second.",
+  "Underline the focus words (for example ‘being alone’, ‘feelings about fathers’).",
+  "For Question 3 choose the poem that gives you a clear similarity AND a clear difference, and that you know two or three short quotations from."
+ ]},
+ {t:"45-minute plan", body:[
+  "0–4 min: underline the question, choose the pairing, jot three comparison points and short quotations.",
+  "4–8 min: introduction.",
+  "8–35 min: three main paragraphs (form and structure, language, tone).",
+  "35–40 min: conclusion.",
+  "40–45 min: proofread. Check the paper for your actual timings."
+ ]},
+ {t:"The five-paragraph shape", body:[
+  "Introduction: ‘Both [poet A] in ‘[A]’ and [poet B] in ‘[B]’ explore [focus]. However, whereas [A] presents…, [B] suggests…’",
+  "Paragraph 1, form and structure: shape, stanza pattern, rhyme, voice, a shift or the ending. Say why it matters.",
+  "Paragraph 2, language: one short quotation from each poem; zoom in on one word in each.",
+  "Paragraph 3, tone: how the mood changes and what each poet wants the reader to feel.",
+  "Conclusion: two or three sentences giving the main similarity and difference. No new quotations."
+ ]},
+ {t:"Inside every main paragraph", body:[
+  "Point about BOTH poems.",
+  "Short quotation from poem A, then the method and what one word suggests.",
+  "Short quotation from poem B, then the method and what one word suggests.",
+  "Comparison: ‘whereas’, ‘by contrast’, ‘similarly’.",
+  "Link back to the exact words of the question."
+ ]},
+ {t:"Comparison words", body:[
+  "Similarity: both, similarly, likewise, in the same way, neither.",
+  "Difference: however, whereas, while, in contrast, by contrast, on the other hand, unlike, although.",
+  "Do not begin a sentence with ‘whereas’ or ‘as opposed to’.",
+  "Avoid saying the poems are ‘the same’. Look for the difference inside every similarity."
+ ]},
+ {t:"Moves that lift a response to Grade 8–9", body:[
+  "Zoom in on a single word and its connotations: ‘The verb “Betrays” suggests…’.",
+  "Explain why the poet chose the method, not only what it is.",
+  "Offer a second reading: ‘This could also suggest…’.",
+  "Separate speaker and poet: ‘Browning presents the Duke as…’.",
+  "Swap ‘This tells the reader…’ for ‘This suggests…’ or ‘This encourages the reader to see…’."
+ ]},
+ {t:"Final four-minute check", body:[
+  "Both poems in every main paragraph?",
+  "Quotations short and accurate?",
+  "Effects explained, not just techniques named?",
+  "Poets’ names spelt correctly (MacNeice, Scannell, Rossetti, Fanthorpe)?",
+  "Apostrophes: it’s = it is; its = belonging to it. Titles in quotation marks."
+ ]}
+];
+
+const MODEL = {
+ q:"Compare how the writers present memories of a parent in ‘Piano’ and ‘Poem at Thirty-Nine’.",
+ paras:[
+  {h:"Introduction", t:"Both D H Lawrence in ‘Piano’ and Alice Walker in ‘Poem at Thirty-Nine’ explore how memories of a parent continue to shape adult identity. However, whereas Lawrence presents memory as an almost overwhelming force that pulls the speaker back into childhood, Walker presents remembrance as a source of both grief and lasting strength. Their different poetic forms, images and shifts in tone reveal that remembering a parent can be painful but also sustaining."},
+  {h:"Form and structure", t:"The poets structure their memories differently to reflect their relationships with their parents. Lawrence’s poem moves through three regular four-line stanzas, and its flowing rhyming couplets evoke the musical rhythm of the piano. The speaker is carried from a present-day performance into memories of his mother, before returning to the present unable to resist his emotions. His final admission, “I weep like a child for the past”, makes the movement of the poem seem circular: although he is now an adult, he emotionally returns to childhood. By contrast, Walker uses free verse, uneven stanzas and short lines to imitate the shifting movement of memory. The isolated opening statement, “How I miss my father”, immediately reveals loss, while the ending, “the woman I’ve become”, shows how the father’s influence survives in the daughter’s adult identity. Thus, Lawrence’s structure emphasises a return to the past, whereas Walker’s moves towards a recognition of growth."},
+  {h:"Language", t:"Both poets use vivid language to suggest that their parents remain present in memory, but they create different effects. In ‘Piano’, Lawrence recalls “the small, poised feet of a mother who smiles as she sings”. The adjective “small” captures the intimate viewpoint of a child under the piano, while the gentle verb “smiles” presents the mother as a source of warmth and security. However, the music has an “insidious mastery” over him: “mastery” personifies the song as a controlling force, and “insidious” suggests that memory takes hold without his permission. Walker’s memories, in contrast, become practical signs of her father’s influence. The simple sentence “He taught me how” refers to everyday skills, implying that his guidance continues in her daily life. Later, she declares, “Now I look and cook just like him”, making resemblance a source of pride. The ordinary verb “cook” transforms a domestic action into evidence of love passed between generations. Both parents shape their children, but Lawrence experiences that influence as emotional vulnerability, while Walker finds a continuing connection."},
+  {h:"Tone", t:"The changing tones of the poems reveal their different responses to loss. Lawrence begins with “Softly, in the dusk”, creating a hushed, reflective mood. Yet the verb “Betrays” suggests that the song exposes feelings the speaker would rather control. By the end, “my manhood is cast / Down in the flood of remembrance” combines the metaphor of a “flood” with a forceful verb to show that his adult self-image has been overwhelmed. Walker’s tone is initially regretful: “I wish he had not been / so tired” implies sadness about the hardship her father faced. Nevertheless, the exclamation “How I miss my father!” is followed by affectionate, energetic memories of his cooking, and the poem ends with the confident belief that “He would have grown / to admire / the woman I’ve become”. The shift towards affirmation suggests that remembrance allows her to recognise her father’s legacy rather than remain trapped by his absence. Unlike Lawrence’s collapse into tears, Walker’s final tone is quietly hopeful."},
+  {h:"Conclusion", t:"In the end, both poems present memories of a parent as forces that outlast childhood. However, Lawrence’s musical imagery and circular movement emphasise the pain of wanting to recover the past, while Walker’s free verse and increasingly positive tone celebrate the ways a parent’s influence can help shape the future."}
+ ]
+};
+
+const CHECKLIST = [
+ "I answered the exact words of the question.",
+ "Both poems appear in every main paragraph.",
+ "I used short, accurate quotations from both poems.",
+ "I zoomed in on single words and explained their effect.",
+ "I covered form/structure, language and tone.",
+ "I explained at least one similarity AND one difference.",
+ "I offered an alternative interpretation somewhere.",
+ "Poets’ names, apostrophes and full stops are checked."
+];
+
+(function(){
+"use strict";
+const KEY="a3-poetry-revision-v1";
+const P={}; POEMS.forEach(p=>P[p.id]=p);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' -]/g,"").replace(/\s+/g," ").trim();
+
+/* ---------- storage ---------- */
+let S={done:{},score:{},plan:{},large:false,last:null};
+try{const r=localStorage.getItem(KEY);if(r){S=Object.assign(S,JSON.parse(r));}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- activity definitions ---------- */
+const TABS=[["ctx","Context"],["themes","Themes"],["lines","Key lines"],["lang","Language"],["struct","Structure"],["pairs","Pairings"]];
+const QC=[["qmatch","Match the language"],["qform","Form check"],["qcore","Big idea check"]];
+
+const GAPQ=[
+ ["if","If you can keep your [head] when all about you"],["if","And treat those two [impostors] just the same"],
+ ["pbb","I am not yet born; O [hear] me."],["pbb","would make me a [cog] in a machine"],
+ ["blessing","The skin cracks like a [pod]."],["blessing","the voice of a kindly [god]."],
+ ["sfmt","your mother tongue would [rot]"],["sfmt","it [blossoms] out of my mouth."],
+ ["hp2","He did Something Very [Wrong]"],["hp2","He escaped into the [clockless] land for ever"],
+ ["piano","the insidious [mastery] of song"],["piano","I weep like a [child] for the past."],
+ ["hs","The [darkening] garden watches."],["hs","But where are they who [sought] you?"],
+ ["s116","O no! it is an ever-fixed [mark]"],["s116","Love’s not Time’s [fool]"],
+ ["lbdsm","Alone and [palely] loitering"],["lbdsm","Thee hath in [thrall]!"],
+ ["p39","How I miss my [father]."],["p39","He cooked like a person / [dancing]"],
+ ["wp","with spools of [suffering] set out in ordered rows"],["wp","he earns his living and they do not [care]."],
+ ["tyger","Tyger Tyger, burning [bright]"],["tyger","Could frame thy fearful [symmetry]?"],
+ ["mld","That’s my last [Duchess] painted on the wall"],["mld","I gave [commands]; / Then all smiles stopped together."],
+ ["hc","Explain [yuself]"],["hc","consequently when I dream / I dream half-a-[dream]"],
+ ["dngg","Rage, rage against the [dying] of the light."],["dngg","Curse, bless, me now with your fierce [tears], I pray."],
+ ["remember","Gone far away into the [silent] land"],["remember","Better by far you should forget and [smile]"]
+];
+const GAP_SETS=[0,1,2,3].map(k=>({id:"gq"+(k+1),title:"Quotation gaps "+(k+1),items:GAPQ.filter((_,i)=>i%4===k)}));
+
+/* matching sets */
+const MATCH_SETS=[];
+(function(){
+ const ids=POEMS.map(p=>p.id);
+ const qp=[[0,"lines",1],[6,"lines",1],[12,"lines",1],[2,"lang",0],[8,"lang",0]];
+ qp.forEach((d,k)=>{const pairs=[];for(let i=0;i<6;i++){const p=P[ids[(d[0]+i)%16]];const src=p[d[1]][d[2]];pairs.push([src.q,p.title]);}
+  MATCH_SETS.push({id:"mq"+(k+1),title:"Quotation to poem "+(k+1),l:"Quotation",r:"Poem",pairs});});
+ [0,8].forEach((st,k)=>MATCH_SETS.push({id:"mp"+(k+1),title:"Poem to poet "+(k+1),l:"Poem",r:"Poet",pairs:ids.slice(st,st+8).map(i=>[P[i].title,P[i].poet])}));
+ [0,8].forEach((st,k)=>MATCH_SETS.push({id:"mf"+(k+1),title:"Poem to form "+(k+1),l:"Poem",r:"Form",pairs:ids.slice(st,st+8).map(i=>[P[i].title,FORM_SHORT[i]])}));
+ [0,6,12,18].forEach((st,k)=>MATCH_SETS.push({id:"mt"+(k+1),title:"Term to meaning "+(k+1),l:"Term",r:"Meaning",pairs:GLOSSARY.slice(st,st+6).map(g=>[g[0],g[1]])}));
+ MATCH_SETS.push({id:"mc1",title:"Pairing to contrast",l:"Pairing",r:"Central contrast",pairs:PAIRINGS.slice(0,6).map(x=>[P[x.a].title+" + "+P[x.b].title,x.contrast])});
+})();
+
+/* flashcard decks */
+const DECKS=[];
+(function(){
+ const ids=POEMS.map(p=>p.id);
+ [0,4,8,12].forEach((st,k)=>{const cards=[];ids.slice(st,st+4).forEach(i=>P[i].lines.forEach(l=>cards.push({f:"<span class='q'>“"+esc(l.q)+"”</span><div class='quiet' style='margin-top:8px;font-family:inherit'>Which poem? What does this line show?</div>",b:"<div class='lab'>"+esc(P[i].title)+" · "+esc(P[i].poet)+"</div>"+esc(l.m)})));
+  DECKS.push({id:"fk"+(k+1),title:"Key lines "+(k+1),sub:ids.slice(st,st+4).map(i=>P[i].title).join(", "),cards});});
+ DECKS.push({id:"fth",title:"Top three themes",sub:"Each poem’s themes with a quotation",cards:POEMS.map(p=>({f:esc(p.title)+"<div class='quiet' style='margin-top:6px'>What are the three themes? Give a quotation for each.</div>",b:p.themes.map(t=>"<div style='margin-bottom:6px'><b>"+esc(t.t)+"</b><br><span class='q'>“"+esc(t.q)+"”</span></div>").join("")}))});
+ DECKS.push({id:"fctx",title:"Context",sub:"Who, when, why",cards:POEMS.map(p=>({f:esc(p.title)+"<div class='quiet' style='margin-top:6px'>"+esc(p.poet)+"</div>",b:esc(p.context[0])+"<br><br>"+esc(p.context[1])}))});
+ DECKS.push({id:"fterm",title:"Techniques",sub:"Term to meaning",cards:GLOSSARY.map(g=>({f:esc(g[0]),b:esc(g[1])}))});
+ DECKS.push({id:"fpair",title:"Pairings",sub:"The teacher’s eight pairings",cards:PAIRINGS.map(x=>({f:esc(P[x.a].title)+" + "+esc(P[x.b].title)+"<div class='quiet' style='margin-top:6px'>"+esc(x.focus)+"</div>",b:"<b>"+esc(x.contrast)+"</b><br><br>"+esc(x.intro)}))});
+})();
+
+/* ---------- unit registry ---------- */
+const SECTIONS=[
+ {id:"write",title:"Writing a Grade 8–9 answer",sub:"How to plan, structure and write the comparison",units:[]},
+ {id:"poems",title:"The sixteen poems",sub:"Context, themes, key lines, language, structure, pairings",units:[]},
+ {id:"flash",title:"Flashcards",sub:"Key lines, themes, context, techniques",units:[]},
+ {id:"match",title:"Matching",sub:"Quotations, poets, forms, terms",units:[]},
+ {id:"mcq",title:"Multiple choice",sub:"Forms, meanings, exam technique",units:[]},
+ {id:"gap",title:"Gap fill",sub:"Quotations and model paragraphs",units:[]},
+ {id:"spell",title:"Spelling",sub:"Poets’ names, terms, essay words",units:[]},
+ {id:"sent",title:"Sentence completion",sub:"Write like a Grade 8–9 answer",units:[]}
+];
+const SEC={};SECTIONS.forEach(s=>SEC[s.id]=s);
+GUIDE_STEPS.forEach((_,i)=>SEC.write.units.push("w:step:"+i));
+PAIRINGS.forEach((_,i)=>SEC.write.units.push("w:pair:"+i));
+SEC.write.units.push("w:model","w:plan","w:check");
+POEMS.forEach(p=>{TABS.forEach(t=>SEC.poems.units.push("p:"+p.id+":"+t[0]));QC.forEach(t=>SEC.poems.units.push("p:"+p.id+":"+t[0]));});
+DECKS.forEach(d=>d.cards.forEach((_,i)=>SEC.flash.units.push("f:"+d.id+":"+i)));
+MATCH_SETS.forEach(m=>m.pairs.forEach((_,i)=>SEC.match.units.push("m:"+m.id+":"+i)));
+MCQ_SETS.forEach(m=>m.qs.forEach((_,i)=>SEC.mcq.units.push("q:"+m.id+":"+i)));
+GAP_SETS.forEach(g=>g.items.forEach((_,i)=>SEC.gap.units.push("g:"+g.id+":"+i)));
+GAP_PARAS.forEach(g=>SEC.gap.units.push("gp:"+g.id));
+SPELL_SETS.forEach(s=>s.qs.forEach((_,i)=>SEC.spell.units.push("s:"+s.id+":"+i)));
+SPELL_CHOOSE.qs.forEach((_,i)=>SEC.spell.units.push("s:"+SPELL_CHOOSE.id+":"+i));
+SENT_CHOOSE.forEach((_,i)=>SEC.sent.units.push("sc:"+i));
+SENT_OWN.forEach((_,i)=>SEC.sent.units.push("so:"+i));
+const ALL=[].concat(...SECTIONS.map(s=>s.units));
+
+const isDone=id=>!!S.done[id];
+const countDone=list=>list.filter(isDone).length;
+function done(id,correct){ if(correct!==undefined) S.score[id]=correct?1:0; if(!S.done[id]){S.done[id]=1;} save(); updateBar(); }
+function prefixUnits(prefix){return ALL.filter(u=>u.indexOf(prefix)===0);}
+
+/* ---------- header ---------- */
+const $=s=>document.querySelector(s);
+function updateBar(){
+ const d=countDone(ALL),t=ALL.length,pc=Math.round(d/t*100);
+ $("#pbar").style.width=(d/t*100)+"%";
+ $("#plabel").textContent=pc+"%  ·  "+d+" of "+t+" steps";
+ $("#pbar").parentNode.setAttribute("aria-valuenow",pc);
+}
+function miniBar(list){const d=countDone(list),t=list.length;return "<div class='mini'><i style='width:"+(t?d/t*100:0)+"%'></i></div><div class='mini-l'>"+d+" of "+t+(d===t&&t?" · complete":"")+"</div>";}
+
+let timerInt=null,timerEnd=0;
+function setupHeader(){
+ $("#home").onclick=()=>go("home");
+ const lg=$("#large"); lg.classList.toggle("on",!!S.large); document.body.classList.toggle("large",!!S.large);
+ lg.onclick=()=>{S.large=!S.large;save();document.body.classList.toggle("large",S.large);lg.classList.toggle("on",S.large);};
+ const tb=$("#timer"); const mins=[10,15,20]; let idx=0;
+ tb.onclick=()=>{
+  if(timerInt){clearInterval(timerInt);timerInt=null;tb.textContent="Focus timer";tb.classList.remove("on");return;}
+  const m=mins[idx%mins.length]; idx++;
+  timerEnd=Date.now()+m*60000; tb.classList.add("on");
+  const tick=()=>{const r=Math.max(0,timerEnd-Date.now());const mm=Math.floor(r/60000),ss=Math.floor(r%60000/1000);
+   tb.textContent=mm+":"+String(ss).padStart(2,"0")+" left";
+   if(r<=0){clearInterval(timerInt);timerInt=null;tb.textContent="Time for a short break";tb.classList.remove("on");}};
+  tick(); timerInt=setInterval(tick,1000);
+ };
+ tb.title="Click to start a 10, 15 or 20 minute focus block. Click again to stop.";
+}
+
+/* ---------- routing ---------- */
+let view=["home"];
+function go(name,arg,arg2){view=[name,arg,arg2];S.last=view;save();render();window.scrollTo(0,0);}
+function render(){
+ const m=$("#main"); const [n,a,b]=view;
+ const R={home:vHome,section:vSection,poem:vPoem,deck:vDeck,match:vMatch,mcq:vMcq,gap:vGap,gpara:vGapPara,spell:vSpell,schoose:vSpellChoose,sentc:vSentChoose,sento:vSentOwn,guide:vGuide,pairs:vPairs,model:vModel,plan:vPlan,check:vCheck,pastq:vPastQ};
+ (R[n]||vHome)(m,a,b); updateBar();
+}
+const back=(label,fn)=>"<button class='crumb' data-back>← "+esc(label)+"</button>";
+function bindBack(m,fn){const b=m.querySelector("[data-back]");if(b)b.onclick=fn;}
+
+/* ---------- next unfinished ---------- */
+function unitToView(u){
+ const p=u.split(":");
+ if(p[0]==="w"){if(p[1]==="step")return["guide",+p[2]];if(p[1]==="pair")return["pairs",+p[2]];if(p[1]==="model")return["model"];if(p[1]==="plan")return["plan"];return["check"];}
+ if(p[0]==="p")return["poem",p[1],p[2]];
+ if(p[0]==="f")return["deck",p[1]];
+ if(p[0]==="m")return["match",p[1]];
+ if(p[0]==="q")return["mcq",p[1]];
+ if(p[0]==="g")return["gap",p[1]];
+ if(p[0]==="gp")return["gpara",p[1]];
+ if(p[0]==="s")return p[1]===SPELL_CHOOSE.id?["schoose"]:["spell",p[1]];
+ if(p[0]==="sc")return["sentc"];
+ if(p[0]==="so")return["sento"];
+ return["home"];
+}
+function nextUnit(){return ALL.find(u=>!isDone(u));}
+
+/* ---------- views ---------- */
+function vHome(m){
+ const nu=nextUnit();
+ let h="<h1>Anthology 3: Poetry comparison</h1><p class='lead'>Edexcel International GCSE English Literature. Work through short blocks. Every step you finish moves the bar at the top. Your progress is saved in this browser.</p>";
+ h+="<div class='card soft'><div class='row'><div><div class='lab'>Next step</div><div>"+(nu?esc(describeUnit(nu)):"Everything is complete.")+"</div></div>"+(nu?"<button class='btn right' id='cont'>Continue</button>":"")+"</div></div>";
+ h+="<h2 style='margin-top:26px'>Suggested order</h2><div class='grid'>";
+ SECTIONS.forEach((s,i)=>{h+="<button class='tile' data-sec='"+s.id+"'><div class='t'><span class='step-n'>"+(i+1)+"</span>"+esc(s.title)+"</div><div class='s'>"+esc(s.sub)+"</div>"+miniBar(s.units)+"</button>";});
+ h+="</div><div class='foot'>Progress is stored only on this device, in this browser. <button class='crumb' id='reset' style='margin:0 0 0 6px;text-decoration:underline'>Reset all progress</button></div>";
+ m.innerHTML=h;
+ if(nu)m.querySelector("#cont").onclick=()=>{const v=unitToView(nu);go(v[0],v[1],v[2]);};
+ m.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>go("section",b.dataset.sec));
+ m.querySelector("#reset").onclick=function(){
+  if(this.dataset.c){S={done:{},score:{},plan:{},large:S.large,last:null};save();render();return;}
+  this.dataset.c=1;this.textContent="Click again to confirm reset";};
+}
+function describeUnit(u){
+ const p=u.split(":");
+ if(p[0]==="w"){if(p[1]==="step")return"Writing guide: "+GUIDE_STEPS[+p[2]].t;if(p[1]==="pair"){const x=PAIRINGS[+p[2]];return"Pairing: "+P[x.a].title+" + "+P[x.b].title;}if(p[1]==="model")return"Read the annotated model answer";if(p[1]==="plan")return"Plan a past question";return"Final essay checklist";}
+ if(p[0]==="p"){const t=TABS.concat(QC).find(x=>x[0]===p[2]);return P[p[1]].title+": "+t[1];}
+ if(p[0]==="f")return"Flashcards: "+DECKS.find(d=>d.id===p[1]).title;
+ if(p[0]==="m")return"Matching: "+MATCH_SETS.find(d=>d.id===p[1]).title;
+ if(p[0]==="q")return"Multiple choice: "+MCQ_SETS.find(d=>d.id===p[1]).title;
+ if(p[0]==="g")return"Gap fill: "+GAP_SETS.find(d=>d.id===p[1]).title;
+ if(p[0]==="gp")return"Gap fill: "+GAP_PARAS.find(d=>d.id===p[1]).title;
+ if(p[0]==="s")return"Spelling: "+(p[1]===SPELL_CHOOSE.id?SPELL_CHOOSE.title:SPELL_SETS.find(d=>d.id===p[1]).title);
+ if(p[0]==="sc")return"Sentence completion: choose the strongest ending";
+ if(p[0]==="so")return"Sentence completion: finish it yourself";
+ return u;
+}
+
+function vSection(m,id){
+ const s=SEC[id]; let h=back("Home")+"<h1>"+esc(s.title)+"</h1>";
+ const tile=(t,sub,units,attrs)=>"<button class='tile' "+attrs+"><div class='t'>"+esc(t)+"</div><div class='s'>"+esc(sub)+"</div>"+miniBar(units)+"</button>";
+ h+="<div class='grid'>";
+ if(id==="write"){
+  h+=tile("The method","Eight short steps, one at a time",prefixUnits("w:step:"),"data-go='guide' data-a='0'");
+  h+=tile("The teacher’s eight pairings","Introductions and topic sentences",prefixUnits("w:pair:"),"data-go='pairs' data-a='0'");
+  h+=tile("Annotated model answer","Piano + Poem at Thirty-Nine",["w:model"],"data-go='model'");
+  h+=tile("Past questions","Real Section B questions, 2023 to 2025",[],"data-go='pastq'");
+  h+=tile("Plan builder","Plan an answer with a 45-minute timer",["w:plan"],"data-go='plan'");
+  h+=tile("Final checklist","Tick off before you finish",["w:check"],"data-go='check'");
+ }
+ if(id==="poems")POEMS.forEach(p=>h+=tile(p.title,p.poet,prefixUnits("p:"+p.id+":"),"data-go='poem' data-a='"+p.id+"'"));
+ if(id==="flash")DECKS.forEach(d=>h+=tile(d.title,d.sub,prefixUnits("f:"+d.id+":"),"data-go='deck' data-a='"+d.id+"'"));
+ if(id==="match")MATCH_SETS.forEach(d=>h+=tile(d.title,d.pairs.length+" pairs",prefixUnits("m:"+d.id+":"),"data-go='match' data-a='"+d.id+"'"));
+ if(id==="mcq")MCQ_SETS.forEach(d=>h+=tile(d.title,d.qs.length+" questions",prefixUnits("q:"+d.id+":"),"data-go='mcq' data-a='"+d.id+"'"));
+ if(id==="gap"){GAP_SETS.forEach(d=>h+=tile(d.title,"Type the missing word",prefixUnits("g:"+d.id+":"),"data-go='gap' data-a='"+d.id+"'"));
+  GAP_PARAS.forEach(d=>h+=tile(d.title,"Choose words to complete a model paragraph",["gp:"+d.id],"data-go='gpara' data-a='"+d.id+"'"));}
+ if(id==="spell"){SPELL_SETS.forEach(d=>h+=tile(d.title,d.note,prefixUnits("s:"+d.id+":"),"data-go='spell' data-a='"+d.id+"'"));
+  h+=tile(SPELL_CHOOSE.title,"Pick the correct version",prefixUnits("s:"+SPELL_CHOOSE.id+":"),"data-go='schoose'");}
+ if(id==="sent"){h+=tile("Choose the strongest ending","Spot the Grade 8–9 sentence",prefixUnits("sc:"),"data-go='sentc'");
+  h+=tile("Finish it yourself","Write your own ending, then compare with a model",prefixUnits("so:"),"data-go='sento'");}
+ h+="</div>";
+ if(id==="write")h+="<div class='card soft' style='margin-top:10px'><div class='lab'>Other pairings worth knowing</div><ul class='plain'>"+EXTRA_PAIRS.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul></div>";
+ m.innerHTML=h; bindBack(m,()=>go("home"));
+ m.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go,b.dataset.a));
+}
+
+/* ---------- poem ---------- */
+function vPoem(m,id,tab){
+ const p=P[id]; tab=tab||"ctx";
+ const all=TABS.concat(QC);
+ let h=back("All poems")+"<h1>"+esc(p.title)+"</h1><div class='quiet' style='margin-top:-6px'>"+esc(p.poet)+"</div><div class='core'>"+esc(p.core)+"</div>";
+ h+="<div class='lab'>Learn</div><div class='tabs'>"+TABS.map(t=>"<button class='tab"+(t[0]===tab?" on":"")+(isDone("p:"+id+":"+t[0])?" seen":"")+"' data-t='"+t[0]+"'>"+(isDone("p:"+id+":"+t[0])?"✓ ":"")+t[1]+"</button>").join("")+"</div>";
+ h+="<div class='lab'>Check</div><div class='tabs'>"+QC.map(t=>"<button class='tab"+(t[0]===tab?" on":"")+(isDone("p:"+id+":"+t[0])?" seen":"")+"' data-t='"+t[0]+"'>"+(isDone("p:"+id+":"+t[0])?"✓ ":"")+t[1]+"</button>").join("")+"</div>";
+ h+="<div class='card' id='pc'></div><div class='row'><button class='btn2' id='prev'>Previous</button><button class='btn right' id='next'>Next</button></div>";
+ m.innerHTML=h; bindBack(m,()=>go("section","poems"));
+ m.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>go("poem",id,b.dataset.t));
+ const idx=all.findIndex(t=>t[0]===tab);
+ const pi=POEMS.findIndex(x=>x.id===id);
+ m.querySelector("#prev").onclick=()=>{if(idx>0)go("poem",id,all[idx-1][0]);else if(pi>0)go("poem",POEMS[pi-1].id,"ctx");};
+ m.querySelector("#next").onclick=()=>{if(idx<all.length-1)go("poem",id,all[idx+1][0]);else if(pi<POEMS.length-1)go("poem",POEMS[pi+1].id,"ctx");else go("section","poems");};
+ if(idx===all.length-1)m.querySelector("#next").textContent=pi<POEMS.length-1?"Next poem: "+POEMS[pi+1].title:"Back to poems";
+ const c=m.querySelector("#pc"); const u="p:"+id+":"+tab;
+ const item=(lab,main,sub)=>"<div class='item'>"+(lab?"<div class='lab'>"+lab+"</div>":"")+main+(sub?"<div style='margin-top:3px'>"+sub+"</div>":"")+"</div>";
+ if(tab==="ctx"){c.innerHTML="<h3>Context</h3>"+p.context.map(x=>item("",esc(x))).join("")+item("Form",esc(p.form));done(u);}
+ if(tab==="themes"){c.innerHTML="<h3>Top three themes</h3>"+p.themes.map((t,i)=>item("Theme "+(i+1),"<b>"+esc(t.t)+"</b>","<span class='q'>“"+esc(t.q)+"”</span><div class='quiet'>"+esc(t.n)+"</div>")).join("");done(u);}
+ if(tab==="lines"){c.innerHTML="<h3>Key lines and what they represent</h3>"+p.lines.map(l=>item("","<span class='q'>“"+esc(l.q)+"”</span>",esc(l.m))).join("");done(u);}
+ if(tab==="lang"){c.innerHTML="<h3>Striking language and its effect</h3>"+p.lang.map(l=>item("","<span class='q'>“"+esc(l.q)+"”</span> <span class='tag'>"+esc(l.tech)+"</span>",esc(l.eff))).join("");done(u);}
+ if(tab==="struct"){c.innerHTML="<h3>Interesting structure and its effect</h3>"+item("Form",esc(p.form))+p.struct.map(s=>item("","<b>"+esc(s.f)+"</b>",esc(s.eff))).join("");done(u);}
+ if(tab==="pairs"){c.innerHTML="<h3>Pairings with other anthology poems</h3>"+p.pairs.map(x=>item(esc(x.focus),"<b>"+esc(p.title)+" + "+esc(P[x.w].title)+"</b>","<div><span class='tag'>Similar</span>"+esc(x.sim)+"</div><div style='margin-top:4px'><span class='tag'>Different</span>"+esc(x.diff)+"</div>")).join("");done(u);}
+ if(tab==="qmatch"){c.innerHTML="<h3>Match each quotation to its technique</h3><p class='quiet'>Click a quotation, then its technique.</p><div id='mm'></div>";
+  matchWidget(c.querySelector("#mm"),p.lang.map(l=>["“"+l.q+"”",l.tech]),null,()=>{done(u);refreshTabs(m,id);});}
+ if(tab==="qform"){const others=shuffle(POEMS.filter(x=>x.id!==id)).slice(0,3).map(x=>FORM_SHORT[x.id]);
+  const opts=shuffle([FORM_SHORT[id]].concat(others));
+  oneMcq(c,{q:"Which description fits the form of ‘"+p.title+"’?",o:opts,a:opts.indexOf(FORM_SHORT[id]),ex:p.form},ok=>{done(u,ok);refreshTabs(m,id);});}
+ if(tab==="qcore"){const others=shuffle(POEMS.filter(x=>x.id!==id)).slice(0,3).map(x=>x.core);
+  const opts=shuffle([p.core].concat(others));
+  oneMcq(c,{q:"Which sentence sums up ‘"+p.title+"’?",o:opts,a:opts.indexOf(p.core),ex:"Themes: "+p.themes.map(t=>t.t.toLowerCase()).join("; ")+"."},ok=>{done(u,ok);refreshTabs(m,id);});}
+ refreshTabs(m,id);
+}
+function refreshTabs(m,id){m.querySelectorAll("[data-t]").forEach(b=>{const d=isDone("p:"+id+":"+b.dataset.t);b.classList.toggle("seen",d);const label=TABS.concat(QC).find(t=>t[0]===b.dataset.t)[1];b.textContent=(d?"✓ ":"")+label;});}
+
+/* ---------- reusable widgets ---------- */
+function oneMcq(c,q,cb){
+ c.innerHTML="<p style='font-size:1.05em'>"+esc(q.q)+"</p><div class='opts'>"+q.o.map((o,i)=>"<button class='opt' data-i='"+i+"'>"+esc(o)+"</button>").join("")+"</div><div id='fb'></div>";
+ c.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i, ok=i===q.a;
+  c.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add("ok");});
+  if(!ok)b.classList.add("no");
+  c.querySelector("#fb").innerHTML="<div class='fb "+(ok?"ok":"no")+"'>"+(ok?"Correct. ":"Not quite. ")+esc(q.ex||"")+"</div>";
+  cb(ok);
+ });
+}
+function matchWidget(el,pairs,unitIds,onAll){
+ const L=pairs.map((p,i)=>({i,t:p[0]})), Rr=shuffle(pairs.map((p,i)=>({i,t:p[1]})));
+ el.innerHTML="<div class='mgrid'><div class='mcol' id='ml'>"+L.map(x=>"<button class='mi' data-i='"+x.i+"'>"+esc(x.t)+"</button>").join("")+"</div><div class='mcol' id='mr'>"+Rr.map(x=>"<button class='mi' data-i='"+x.i+"'>"+esc(x.t)+"</button>").join("")+"</div></div><div id='mfb'></div>";
+ let sel=null, matched=0;
+ const lb=[...el.querySelectorAll("#ml .mi")], rb=[...el.querySelectorAll("#mr .mi")];
+ lb.forEach(b=>b.onclick=()=>{lb.forEach(x=>x.classList.remove("sel"));sel=b;b.classList.add("sel");});
+ rb.forEach(b=>b.onclick=()=>{
+  if(!sel){el.querySelector("#mfb").innerHTML="<div class='fb info'>Choose an item on the left first.</div>";return;}
+  if(pairs[+sel.dataset.i][1]===pairs[+b.dataset.i][1]){
+   [sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("ok");x.disabled=true;});
+   if(unitIds)done(unitIds[+sel.dataset.i]);
+   matched++; sel=null; el.querySelector("#mfb").innerHTML="";
+   if(matched===pairs.length){el.querySelector("#mfb").innerHTML="<div class='fb ok'>All matched.</div>";onAll&&onAll();}
+  }else{
+   b.classList.add("no");setTimeout(()=>{b.classList.remove("no");},650);
+   el.querySelector("#mfb").innerHTML="<div class='fb no'>Not a match. Try another.</div>";
+  }
+ });
+}
+function dots(units,cur){return "<div class='dots'>"+units.map((u,i)=>"<i class='"+(i===cur?"c":isDone(u)?"d":"")+"'></i>").join("")+"</div>";}
+function endCard(m,title,units,again,backTo){
+ const sc=units.filter(u=>S.score[u]===1).length, hasScore=units.some(u=>S.score[u]!==undefined);
+ m.querySelector("#qa").innerHTML="<div class='card end'><h2>"+esc(title)+" complete</h2>"+(hasScore?"<p>First-try score: "+sc+" of "+units.length+"</p>":"")+"<div class='row' style='justify-content:center'><button class='btn2' id='again'>Go again</button><button class='btn' id='onward'>Back to list</button></div></div>";
+ m.querySelector("#again").onclick=again; m.querySelector("#onward").onclick=backTo;
+}
+
+/* ---------- flashcards ---------- */
+function vDeck(m,id){
+ const d=DECKS.find(x=>x.id===id); const units=d.cards.map((_,i)=>"f:"+id+":"+i);
+ let queue=d.cards.map((_,i)=>i).filter(i=>!isDone(units[i]));
+ if(!queue.length)queue=d.cards.map((_,i)=>i);
+ m.innerHTML=back("Flashcards")+"<h1>"+esc(d.title)+"</h1><p class='quiet'>"+esc(d.sub)+". Say the answer out loud or in your head, then turn the card.</p><div id='qa'></div>";
+ bindBack(m,()=>go("section","flash"));
+ const show=()=>{
+  const qa=m.querySelector("#qa");
+  if(!queue.length){endCard(m,d.title,units,()=>{d.cards.forEach((_,i)=>{});queue=shuffle(d.cards.map((_,i)=>i));show();},()=>go("section","flash"));return;}
+  const i=queue[0], c=d.cards[i];
+  qa.innerHTML="<div class='qcount'>"+countDone(units)+" of "+units.length+" known · "+queue.length+" left in this round</div>"+dots(units,i)+
+   "<div class='fc' id='fc'><div class='fc-in'><div class='fc-face'><div class='big'>"+c.f+"</div><div class='fc-hint'>Click the card to turn it</div></div><div class='fc-face fc-back'><div>"+c.b+"</div></div></div></div>"+
+   "<div class='row' id='fbtn'><button class='btn2' id='flip'>Turn card</button></div>";
+  const fc=qa.querySelector("#fc"), fb=qa.querySelector("#fbtn");
+  const flip=()=>{fc.classList.toggle("flip");if(fc.classList.contains("flip")&&!fb.dataset.k){fb.dataset.k=1;fb.innerHTML="<button class='btn2' id='notyet'>Not yet</button><button class='btn' id='got'>Got it</button>";
+   fb.querySelector("#got").onclick=()=>{done(units[i]);queue.shift();show();};
+   fb.querySelector("#notyet").onclick=()=>{queue.push(queue.shift());show();};}};
+  fc.onclick=flip; qa.querySelector("#flip").onclick=flip;
+  // fix card height to content
+  setTimeout(()=>{const fs=[...fc.querySelectorAll(".fc-face")];const h=Math.max(230,...fs.map(f=>f.scrollHeight));fc.querySelector(".fc-in").style.minHeight=h+"px";},0);
+ };
+ show();
+}
+
+/* ---------- matching ---------- */
+function vMatch(m,id){
+ const d=MATCH_SETS.find(x=>x.id===id), units=d.pairs.map((_,i)=>"m:"+id+":"+i);
+ const ix=MATCH_SETS.indexOf(d), nx=MATCH_SETS[ix+1];
+ m.innerHTML=back("Matching")+"<h1>"+esc(d.title)+"</h1><p class='quiet'>Click an item on the left (“"+esc(d.l)+"”), then its partner on the right (“"+esc(d.r)+"”).</p><div id='mm'></div><div class='row' style='margin-top:16px'><button class='btn2' id='redo'>Shuffle and redo</button>"+(nx?"<button class='btn right' id='nx'>Next set</button>":"<button class='btn right' id='nx'>Back to list</button>")+"</div>";
+ bindBack(m,()=>go("section","match"));
+ matchWidget(m.querySelector("#mm"),d.pairs,units,null);
+ m.querySelector("#redo").onclick=()=>render();
+ m.querySelector("#nx").onclick=()=>nx?go("match",nx.id):go("section","match");
+}
+
+/* ---------- MCQ ---------- */
+function vMcq(m,id){
+ const d=MCQ_SETS.find(x=>x.id===id), units=d.qs.map((_,i)=>"q:"+id+":"+i);
+ m.innerHTML=back("Multiple choice")+"<h1>"+esc(d.title)+"</h1><div id='qa' class='qwrap'></div>";
+ bindBack(m,()=>go("section","mcq"));
+ let i=Math.max(0,units.findIndex(u=>!isDone(u))); if(units.every(isDone))i=0;
+ const show=()=>{
+  if(i>=d.qs.length){endCard(m,d.title,units,()=>{i=0;show();},()=>go("section","mcq"));return;}
+  const qa=m.querySelector("#qa"), q=d.qs[i];
+  qa.innerHTML="<div class='qcount'>Question "+(i+1)+" of "+d.qs.length+"</div>"+dots(units,i)+"<div class='card' id='qc'></div><div class='row'><button class='btn right' id='nq' disabled>Next</button></div>";
+  const first=S.score[units[i]]===undefined;
+  oneMcq(qa.querySelector("#qc"),q,ok=>{if(first)done(units[i],ok);else done(units[i]);qa.querySelector("#nq").disabled=false;qa.querySelector("#nq").focus();});
+  qa.querySelector("#nq").onclick=()=>{i++;show();};
+ };
+ show();
+}
+
+/* ---------- typed answer widget ---------- */
+function typedItem(c,opts,cb){
+ // opts: html (with {INPUT}), answer, hintLabel
+ const inp="<input class='tx' id='ti' autocomplete='off' autocapitalize='off' spellcheck='false' aria-label='Your answer'>";
+ c.innerHTML=opts.html.replace("{INPUT}",inp)+"<div class='row' style='margin-top:12px'><button class='btn' id='chk'>Check</button><button class='btn2' id='hint'>First letter</button><button class='btn2' id='show' style='display:none'>Show answer</button></div><div id='fb'></div>";
+ const ti=c.querySelector("#ti"), fb=c.querySelector("#fb"); let tries=0, finished=false;
+ ti.focus();
+ const finish=(ok,revealed)=>{finished=true;ti.disabled=true;ti.classList.add(ok?"ok":"no");
+  c.querySelector("#chk").style.display="none";c.querySelector("#hint").style.display="none";c.querySelector("#show").style.display="none";
+  fb.innerHTML="<div class='fb "+(ok?"ok":"info")+"'>"+(ok?"Correct: ":"The answer is: ")+"<b>"+esc(opts.answer)+"</b>"+(opts.after?" · "+esc(opts.after):"")+"</div>";
+  cb(ok&&tries===0,revealed);};
+ const check=()=>{if(finished)return;const v=ti.value;if(!v.trim()){fb.innerHTML="<div class='fb info'>Type an answer first.</div>";return;}
+  if(norm(v)===norm(opts.answer)){finish(true,false);}
+  else{tries++;ti.classList.add("no");setTimeout(()=>ti.classList.remove("no"),700);
+   fb.innerHTML="<div class='fb no'>Not quite. Check the spelling and try again.</div>";
+   if(tries>=2)c.querySelector("#show").style.display="";}};
+ c.querySelector("#chk").onclick=check;
+ ti.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();check();}};
+ c.querySelector("#hint").onclick=()=>{fb.innerHTML="<div class='fb info'>Starts with <b>"+esc(opts.answer.charAt(0))+"</b> and has "+opts.answer.length+" characters.</div>";ti.focus();};
+ c.querySelector("#show").onclick=()=>finish(false,true);
+}
+function typedRun(m,title,backSec,items,units,render1){
+ m.innerHTML=back(backSec[1])+"<h1>"+esc(title)+"</h1><div id='qa' class='qwrap'></div>";
+ bindBack(m,()=>go("section",backSec[0]));
+ let i=Math.max(0,units.findIndex(u=>!isDone(u))); if(units.every(isDone))i=0;
+ const show=()=>{
+  if(i>=items.length){endCard(m,title,units,()=>{i=0;show();},()=>go("section",backSec[0]));return;}
+  const qa=m.querySelector("#qa");
+  qa.innerHTML="<div class='qcount'>"+(i+1)+" of "+items.length+"</div>"+dots(units,i)+"<div class='card' id='qc'></div><div class='row'><button class='btn right' id='nq' disabled>Next</button></div>";
+  const first=S.score[units[i]]===undefined;
+  typedItem(qa.querySelector("#qc"),render1(items[i]),ok=>{if(first)done(units[i],ok);else done(units[i]);const n=qa.querySelector("#nq");n.disabled=false;n.focus();});
+  qa.querySelector("#nq").onclick=()=>{i++;show();};
+ };
+ show();
+}
+function vGap(m,id){
+ const d=GAP_SETS.find(x=>x.id===id), units=d.items.map((_,i)=>"g:"+id+":"+i);
+ typedRun(m,d.title,["gap","Gap fill"],d.items,units,it=>{
+  const mm=it[1].match(/\[(.+?)\]/); const parts=it[1].split(/\[.+?\]/);
+  return {html:"<div class='lab'>"+esc(P[it[0]].title)+" · "+esc(P[it[0]].poet)+"</div><div class='gapline'>“"+esc(parts[0])+"{INPUT}"+esc(parts[1])+"”</div>",answer:mm[1]};
+ });
+}
+function vSpell(m,id){
+ const d=SPELL_SETS.find(x=>x.id===id), units=d.qs.map((_,i)=>"s:"+id+":"+i);
+ typedRun(m,d.title,["spell","Spelling"],d.qs,units,it=>({html:"<div class='lab'>"+esc(d.note)+"</div><p style='font-size:1.08em'>"+esc(it[0])+"</p>{INPUT}",answer:it[1]}));
+}
+function vSpellChoose(m){
+ const d=SPELL_CHOOSE, units=d.qs.map((_,i)=>"s:"+d.id+":"+i);
+ m.innerHTML=back("Spelling")+"<h1>"+esc(d.title)+"</h1><div id='qa' class='qwrap'></div>";
+ bindBack(m,()=>go("section","spell"));
+ let i=Math.max(0,units.findIndex(u=>!isDone(u))); if(units.every(isDone))i=0;
+ const show=()=>{
+  if(i>=d.qs.length){endCard(m,d.title,units,()=>{i=0;show();},()=>go("section","spell"));return;}
+  const qa=m.querySelector("#qa"), q=d.qs[i];
+  const order=shuffle(q.o.map((_,k)=>k)); const opts=order.map(k=>q.o[k]);
+  qa.innerHTML="<div class='qcount'>"+(i+1)+" of "+d.qs.length+"</div>"+dots(units,i)+"<div class='card' id='qc'></div><div class='row'><button class='btn right' id='nq' disabled>Next</button></div>";
+  const first=S.score[units[i]]===undefined;
+  oneMcq(qa.querySelector("#qc"),{q:"Which is spelt correctly?",o:opts,a:order.indexOf(q.a),ex:""},ok=>{if(first)done(units[i],ok);else done(units[i]);qa.querySelector("#nq").disabled=false;});
+  qa.querySelector("#nq").onclick=()=>{i++;show();};
+ };
+ show();
+}
+
+/* ---------- gap paragraphs ---------- */
+function vGapPara(m,id){
+ const d=GAP_PARAS.find(x=>x.id===id), u="gp:"+id, ix=GAP_PARAS.indexOf(d), nx=GAP_PARAS[ix+1];
+ let html=esc(d.text);
+ d.gaps.forEach((g,k)=>{const o=shuffle(g);html=html.replace("{"+k+"}","<select class='gs' data-k='"+k+"' aria-label='Gap "+(k+1)+"'><option value=''>choose…</option>"+o.map(x=>"<option>"+esc(x)+"</option>").join("")+"</select>");});
+ m.innerHTML=back("Gap fill")+"<h1>"+esc(d.title)+"</h1><p class='quiet'>Choose the best word for each gap, then check.</p><div class='card para'>"+html+"</div><div class='row'><button class='btn' id='chk'>Check</button><button class='btn2' id='show'>Show answers</button><button class='btn2 right' id='nx'>"+(nx?"Next paragraph":"Back to list")+"</button></div><div id='fb'></div>";
+ bindBack(m,()=>go("section","gap"));
+ const sels=[...m.querySelectorAll("select.gs")];
+ m.querySelector("#chk").onclick=()=>{let ok=0;sels.forEach(s=>{const k=+s.dataset.k;const good=s.value===d.gaps[k][0];s.classList.toggle("ok",good);s.classList.toggle("no",!good&&s.value!=="");if(good)ok++;});
+  const all=ok===sels.length; m.querySelector("#fb").innerHTML="<div class='fb "+(all?"ok":"no")+"'>"+ok+" of "+sels.length+" correct."+(all?" Well done: read the finished paragraph once more.":" Change the highlighted gaps and check again.")+"</div>"; if(all)done(u,true);};
+ m.querySelector("#show").onclick=()=>{sels.forEach(s=>{s.value=d.gaps[+s.dataset.k][0];s.classList.add("ok");s.classList.remove("no");});done(u);m.querySelector("#fb").innerHTML="<div class='fb info'>Answers shown. Read the paragraph through once.</div>";};
+ m.querySelector("#nx").onclick=()=>nx?go("gpara",nx.id):go("section","gap");
+}
+
+/* ---------- sentence completion ---------- */
+function vSentChoose(m){
+ const units=SENT_CHOOSE.map((_,i)=>"sc:"+i);
+ m.innerHTML=back("Sentence completion")+"<h1>Choose the strongest ending</h1><p class='quiet'>Pick the ending that would earn the most credit.</p><div id='qa' class='qwrap'></div>";
+ bindBack(m,()=>go("section","sent"));
+ let i=Math.max(0,units.findIndex(u=>!isDone(u))); if(units.every(isDone))i=0;
+ const show=()=>{
+  if(i>=SENT_CHOOSE.length){endCard(m,"Strongest endings",units,()=>{i=0;show();},()=>go("section","sent"));return;}
+  const qa=m.querySelector("#qa"), q=SENT_CHOOSE[i];
+  qa.innerHTML="<div class='qcount'>"+(i+1)+" of "+SENT_CHOOSE.length+"</div>"+dots(units,i)+"<div class='card' id='qc'></div><div class='row'><button class='btn right' id='nq' disabled>Next</button></div>";
+  const first=S.score[units[i]]===undefined;
+  oneMcq(qa.querySelector("#qc"),{q:q.stem,o:q.o,a:q.a,ex:q.ex},ok=>{if(first)done(units[i],ok);else done(units[i]);qa.querySelector("#nq").disabled=false;});
+  qa.querySelector("#nq").onclick=()=>{i++;show();};
+ };
+ show();
+}
+function vSentOwn(m){
+ const units=SENT_OWN.map((_,i)=>"so:"+i);
+ m.innerHTML=back("Sentence completion")+"<h1>Finish it yourself</h1><p class='quiet'>Write your own ending, then compare it with a model. Yours does not need to match: check it compares, uses evidence and explains an effect.</p><div id='qa' class='qwrap'></div>";
+ bindBack(m,()=>go("section","sent"));
+ let i=Math.max(0,units.findIndex(u=>!isDone(u))); if(units.every(isDone))i=0;
+ const show=()=>{
+  if(i>=SENT_OWN.length){endCard(m,"Finish it yourself",units,()=>{i=0;show();},()=>go("section","sent"));return;}
+  const qa=m.querySelector("#qa"), q=SENT_OWN[i];
+  qa.innerHTML="<div class='qcount'>"+(i+1)+" of "+SENT_OWN.length+"</div>"+dots(units,i)+"<div class='card'><p style='font-size:1.05em'>"+esc(q.stem)+"</p><textarea id='ta' placeholder='Finish the sentence…'>"+esc((S.plan["so"+i])||"")+"</textarea><div class='row' style='margin-top:10px'><button class='btn' id='rv'>Compare with a model</button></div><div id='fb'></div></div><div class='row'><button class='btn right' id='nq' disabled>Next</button></div>";
+  const ta=qa.querySelector("#ta"); ta.oninput=()=>{S.plan["so"+i]=ta.value;save();};
+  qa.querySelector("#rv").onclick=()=>{
+   if(ta.value.trim().split(/\s+/).length<4){qa.querySelector("#fb").innerHTML="<div class='fb info'>Write at least a few words first. A rough attempt is fine.</div>";return;}
+   qa.querySelector("#fb").innerHTML="<div class='fb ok' style='margin-top:12px'><div class='lab'>Model ending</div>"+esc(q.model)+"</div><div class='quiet'>Did yours: compare both poems? use a short quotation? explain an effect?</div>";
+   done(units[i]); qa.querySelector("#nq").disabled=false;};
+  qa.querySelector("#nq").onclick=()=>{i++;show();};
+ };
+ show();
+}
+
+/* ---------- writing guide ---------- */
+function vGuide(m,k){
+ k=+k||0; const s=GUIDE_STEPS[k], u="w:step:"+k;
+ m.innerHTML=back("Writing a Grade 8–9 answer")+"<div class='qcount'>Step "+(k+1)+" of "+GUIDE_STEPS.length+"</div>"+dots(prefixUnits("w:step:"),k)+"<div class='card'><h2>"+esc(s.t)+"</h2><ul class='plain'>"+s.body.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul></div><div class='row'><button class='btn2' id='pv' "+(k===0?"disabled":"")+">Previous</button><button class='btn right' id='nx'>"+(k<GUIDE_STEPS.length-1?"Got it, next step":"Got it, see the pairings")+"</button></div>";
+ bindBack(m,()=>go("section","write"));
+ m.querySelector("#pv").onclick=()=>go("guide",k-1);
+ m.querySelector("#nx").onclick=()=>{done(u);k<GUIDE_STEPS.length-1?go("guide",k+1):go("pairs",0);};
+}
+function vPairs(m,k){
+ k=+k||0; const x=PAIRINGS[k], u="w:pair:"+k;
+ m.innerHTML=back("Writing a Grade 8–9 answer")+"<div class='qcount'>Pairing "+(k+1)+" of "+PAIRINGS.length+"</div>"+dots(prefixUnits("w:pair:"),k)+
+  "<div class='card'><h2>"+esc(P[x.a].title)+" + "+esc(P[x.b].title)+"</h2><div class='quiet'>"+esc(x.focus)+"</div><div class='core'>"+esc(x.contrast)+"</div>"+
+  "<div class='lab'>Model introduction</div><p>"+esc(x.intro)+"</p><div class='lab' style='margin-top:14px'>Four topic sentences</div><ol>"+x.tops.map(t=>"<li style='margin-bottom:8px'>"+esc(t)+"</li>").join("")+"</ol></div>"+
+  "<div class='row'><button class='btn2' id='pv' "+(k===0?"disabled":"")+">Previous</button><button class='btn right' id='nx'>"+(k<PAIRINGS.length-1?"Done, next pairing":"Done, read the model answer")+"</button></div>";
+ bindBack(m,()=>go("section","write"));
+ m.querySelector("#pv").onclick=()=>go("pairs",k-1);
+ m.querySelector("#nx").onclick=()=>{done(u);k<PAIRINGS.length-1?go("pairs",k+1):go("model");};
+}
+function vModel(m){
+ const CMP=/\b(Both|both|However|however|whereas|By contrast|by contrast|in contrast|In contrast|Unlike|unlike|while|Thus|Nevertheless|Yet)\b/g;
+ const METH=/\b(free verse|rhyming couplets|stanzas?|metaphor|personifies|adjective|verb|simple sentence|exclamation|isolated opening statement|structure|tone|imagery|circular)\b/g;
+ const fmt=t=>{let s=esc(t);s=s.replace(/“[^”]+”/g,q=>"<span class='hl-q'>"+q+"</span>");return s;};
+ let h=back("Writing a Grade 8–9 answer")+"<h1>Annotated model answer</h1><p class='quiet'>Question: "+esc(MODEL.q)+"</p>";
+ h+="<div class='row' style='margin-bottom:12px'><span class='quiet'>Highlight:</span><button class='tbtn on' data-h='q'>Quotations</button><button class='tbtn' data-h='c'>Comparison words</button><button class='tbtn' data-h='m'>Methods</button></div>";
+ h+="<div class='card model' id='mdl'>"+MODEL.paras.map(p=>"<div class='lab'>"+esc(p.h)+"</div><p data-raw='"+esc(p.t)+"'>"+fmt(p.t)+"</p>").join("")+"</div>";
+ h+="<div class='card soft'><div class='lab'>Why it works</div><ul class='plain'><li>Every main paragraph discusses both poems.</li><li>Quotations are short, accurate and analysed word by word.</li><li>Form, structure, language and tone are all linked to the question.</li><li>Comparison words (both, whereas, by contrast, unlike) carry the argument.</li><li>A clear central idea: memory weakens Lawrence’s adult control but strengthens Walker’s adult identity.</li></ul></div>";
+ h+="<div class='row'><button class='btn right' id='nx'>I have read it</button></div>";
+ m.innerHTML=h; bindBack(m,()=>go("section","write"));
+ const on={q:true,c:false,m:false};
+ const paint=()=>{m.querySelectorAll("#mdl p").forEach(p=>{let s=esc(p.dataset.raw);
+  const parts=s.split(/(“[^”]+”)/);
+  s=parts.map(seg=>{if(seg.charAt(0)==="“")return on.q?"<span class='hl-q'>"+seg+"</span>":seg;
+   let t=seg; if(on.c)t=t.replace(CMP,"<span class='hl-cmp'>$1</span>"); if(on.m)t=t.replace(METH,"<span class='hl-m'>$1</span>"); return t;}).join("");
+  p.innerHTML=s;});};
+ m.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{on[b.dataset.h]=!on[b.dataset.h];b.classList.toggle("on",on[b.dataset.h]);paint();});
+ paint();
+ m.querySelector("#nx").onclick=()=>{done("w:model");go("pastq");};
+}
+function vPastQ(m){
+ let h=back("Writing a Grade 8–9 answer")+"<h1>Past questions</h1><p class='quiet'>Real Section B questions. Past topics do not predict tomorrow’s question; use them to practise choosing and planning. Pick one and press Plan.</p>";
+ h+=PAST_QS.map((q,i)=>"<div class='card'><div class='lab'>"+esc(q[0])+(q[3]?" · Question 2 style":" · Question 3 style: you choose the second poem")+"</div><p>"+esc(q[1])+"</p><button class='btn2' data-i='"+i+"'>Plan this question</button></div>").join("");
+ m.innerHTML=h; bindBack(m,()=>go("section","write"));
+ m.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const q=PAST_QS[+b.dataset.i];S.plan.q=q[1];S.plan.a=q[2];S.plan.b=q[3]||"";save();go("plan");});
+}
+let planTimer=null;
+function vPlan(m){
+ const F=[["focus","The focus words of the question"],["shared","Shared idea (what both poems explore)"],["viewA","Poet A’s view"],["viewB","Poet B’s view"],["formA","Form / structure point, poem A"],["formB","Form / structure point, poem B"],["langA","Short quotation + method, poem A"],["langB","Short quotation + method, poem B"],["toneA","Tone, poem A"],["toneB","Tone, poem B"],["concl","One-sentence conclusion"]];
+ const opt=sel=>"<option value=''>choose…</option>"+POEMS.map(p=>"<option value='"+p.id+"'"+(sel===p.id?" selected":"")+">"+esc(p.title)+"</option>").join("");
+ let h=back("Writing a Grade 8–9 answer")+"<h1>Plan builder</h1><p class='quiet'>Spend about four minutes planning, then write. Your plan is saved as you type.</p>";
+ h+="<div class='card'><div class='field'><label>Question</label><textarea id='pq' style='min-height:60px'>"+esc(S.plan.q||"")+"</textarea></div><div class='row'><div class='field' style='flex:1;min-width:200px'><label>Poem A</label><select class='gs' id='pa' style='width:100%'>"+opt(S.plan.a)+"</select></div><div class='field' style='flex:1;min-width:200px'><label>Poem B</label><select class='gs' id='pb' style='width:100%'>"+opt(S.plan.b)+"</select></div></div><div id='hints'></div></div>";
+ h+="<div class='card'>"+F.map(f=>"<div class='field'><label for='f_"+f[0]+"'>"+esc(f[1])+"</label><textarea id='f_"+f[0]+"' style='min-height:54px'>"+esc(S.plan[f[0]]||"")+"</textarea></div>").join("")+"</div>";
+ h+="<div class='card soft'><div class='row'><div><div class='lab'>Exam timer</div><div class='timer' id='tm' style='font-size:1.4em'>45:00</div><div class='quiet' id='tmh'>Planning until 41:00 remaining</div></div><button class='btn2 right' id='tgo'>Start 45 minutes</button></div></div>";
+ h+="<div class='row'><button class='btn2' id='clr'>Clear plan</button><button class='btn right' id='sv'>Plan finished</button></div><div id='fb'></div>";
+ m.innerHTML=h; bindBack(m,()=>go("section","write"));
+ const hints=()=>{const a=m.querySelector("#pa").value,b=m.querySelector("#pb").value;let x="";
+  const pr=PAIRINGS.find(p=>(p.a===a&&p.b===b)||(p.a===b&&p.b===a));
+  if(pr)x+="<div class='fb info'><b>Teacher’s pairing.</b> "+esc(pr.contrast)+"</div>";
+  if(a&&!b)x+="<div class='fb info'>Suggested partners for ‘"+esc(P[a].title)+"’: "+P[a].pairs.map(z=>esc(P[z.w].title)+" ("+esc(z.focus.toLowerCase())+")").join("; ")+".</div>";
+  m.querySelector("#hints").innerHTML=x;};
+ m.querySelector("#pq").oninput=e=>{S.plan.q=e.target.value;save();};
+ m.querySelector("#pa").onchange=e=>{S.plan.a=e.target.value;save();hints();};
+ m.querySelector("#pb").onchange=e=>{S.plan.b=e.target.value;save();hints();};
+ F.forEach(f=>{m.querySelector("#f_"+f[0]).oninput=e=>{S.plan[f[0]]=e.target.value;save();};});
+ hints();
+ const tm=m.querySelector("#tm"),th=m.querySelector("#tmh"),tg=m.querySelector("#tgo");
+ tg.onclick=()=>{if(planTimer){clearInterval(planTimer);planTimer=null;tg.textContent="Start 45 minutes";tm.textContent="45:00";return;}
+  const end=Date.now()+45*60000;tg.textContent="Stop";
+  const t=()=>{const r=Math.max(0,end-Date.now()),el=45*60000-r,mm=Math.floor(r/60000),ss=Math.floor(r%60000/1000);
+   if(!document.body.contains(tm)){clearInterval(planTimer);planTimer=null;return;}
+   tm.textContent=mm+":"+String(ss).padStart(2,"0");
+   const e=el/60000; th.textContent=e<4?"Plan":e<8?"Introduction":e<35?"Three main paragraphs: form and structure, language, tone":e<40?"Conclusion":r>0?"Proofread":"Time is up";
+   if(r<=0){clearInterval(planTimer);planTimer=null;tg.textContent="Start 45 minutes";}};
+  t();planTimer=setInterval(t,1000);};
+ m.querySelector("#clr").onclick=function(){if(!this.dataset.c){this.dataset.c=1;this.textContent="Click again to clear";return;}S.plan={};save();render();};
+ m.querySelector("#sv").onclick=()=>{const n=F.filter(f=>(S.plan[f[0]]||"").trim()).length;
+  if(n<6){m.querySelector("#fb").innerHTML="<div class='fb info'>Fill in at least six boxes ("+n+" so far). Notes and single words are fine.</div>";return;}
+  done("w:plan");m.querySelector("#fb").innerHTML="<div class='fb ok'>Plan saved. If you have time, write the introduction and one paragraph from it.</div>";};
+}
+function vCheck(m){
+ const st=S.plan.checks||[];
+ let h=back("Writing a Grade 8–9 answer")+"<h1>Final checklist</h1><p class='quiet'>Use this after a practice answer, and remember it for the last four minutes of the exam.</p><div class='card'>"+CHECKLIST.map((c,i)=>"<label class='chk'><input type='checkbox' data-i='"+i+"'"+(st[i]?" checked":"")+"><span>"+esc(c)+"</span></label>").join("")+"</div><div id='fb'></div>";
+ m.innerHTML=h; bindBack(m,()=>go("section","write"));
+ const upd=()=>{const all=[...m.querySelectorAll("input[type=checkbox]")];S.plan.checks=all.map(x=>x.checked);save();
+  if(all.every(x=>x.checked)){done("w:check");m.querySelector("#fb").innerHTML="<div class='fb ok'>Checklist complete.</div>";}};
+ m.querySelectorAll("input[type=checkbox]").forEach(x=>x.onchange=upd);
+}
+
+/* ---------- start ---------- */
+setupHeader();
+if(S.last&&S.last[0]&&S.last[0]!=="home"){view=S.last;}
+render();
+window.__A3={ALL,SECTIONS,go,S};
+})();
+
+</script>
+</body>
+</html>
